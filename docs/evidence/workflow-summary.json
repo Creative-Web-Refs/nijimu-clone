@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "finalizedAt": "2026-12-03T03:31:16.694Z",
+  "source": {
+    "name": "nijimu-clone",
+    "url": "https://www.nijimu.space",
+    "mode": "full",
+    "effect": "",
+    "authorization": "explicitly-authorized"
+  },
+  "requiredStages": [
+    "source_discovery",
+    "mirror",
+    "capture",
+    "effect_extract",
+    "local_verify",
+    "docs",
+    "git_publish",
+    "cloudflare_deploy",
+    "production_verify"
+  ],
+  "stages": {
+    "source_discovery": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:02:22.002Z",
+      "note": "锁定依赖构建的首页 JS 与生产 bundle 的 SHA-256 逐字节一致"
+    },
+    "mirror": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:27:33.928Z",
+      "note": "上游锁定提交经构建与生产入口的 SHA-256 一致，保留完整站点素材。"
+    },
+    "capture": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:27:34.107Z",
+      "note": "完成桌面、平板、手机及深层路由的原站与镜像采集。"
+    },
+    "effect_extract": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:27:34.286Z",
+      "note": "原版聚墨回放与独立水彩着色器实验，含四个预设。"
+    },
+    "collection_analyze": {
+      "status": "skipped",
+      "updatedAt": "2026-12-03T03:00:31.449Z",
+      "note": "not required by project mode"
+    },
+    "local_verify": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:27:34.425Z",
+      "note": "浏览器对照、真实 WebGL、交互与函数回读通过，模型密钥与实物手势边界已记录。"
+    },
+    "docs": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:27:34.514Z",
+      "note": "中文研究已引用 Echo Zhou 项目帖与 Core77 团队资料。"
+    },
+    "git_publish": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:27:34.591Z",
+      "note": "Creative-Web-Refs/nijimu-clone 私有仓库 main 已推送。"
+    },
+    "cloudflare_deploy": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:27:34.696Z",
+      "note": "Cloudflare Pages 已上传本地验证的组合构建并确认生产主页。"
+    },
+    "production_verify": {
+      "status": "completed",
+      "updatedAt": "2026-12-03T03:30:38.841Z",
+      "note": "已核验生产路由、WebGL、Lab、图卡分享、资源 MIME 与 Range 响应。"
+    }
+  },
+  "createdAt": "2026-12-03T03:00:31.449Z",
+  "lastProcessUpdateAt": "2026-12-03T03:30:38.893Z"
+}

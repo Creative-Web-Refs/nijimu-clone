@@ -2,6 +2,8 @@
 
 Nijimu 是 Nicole Wei、Echo Zhou、Mavis Zhang 和 Yokis Bai 创作的互动记忆雕塑。这个项目复刻站点，保留首页水彩、3D 回忆展柜、水面录音与下潜塑形，并收录独立的水彩实验和中文研究。
 
+- [生产站点](https://nijimu-clone.pages.dev/)
+- [在线水彩实验](https://nijimu-clone.pages.dev/__lab/effects/watercolor/)
 - [原站](https://www.nijimu.space/)
 - [私有 GitHub 仓库](https://github.com/Creative-Web-Refs/nijimu-clone)
 - [美学与实现分析](docs/ANALYSIS.md)
@@ -24,7 +26,7 @@ npm run dev
 
 首页为 `http://127.0.0.1:4173/`，回忆展柜为 `/memory`，独立水彩实验为 `/__lab/effects/watercolor/`。相机和麦克风需要浏览器授权。用 `npm run build:deploy` 生成 Cloudflare Pages 上传目录。
 
-部署包的前端来自上游锁定提交。语音转录与回忆形态分析读取 `OPENAI_API_KEY`，文稿润色读取 `ANTHROPIC_API_KEY`。本地扫码分享图存在进程内，生产端以 Pages 的 `MEMORY_CARDS` KV 绑定提供一天有效的私有图卡链接。背景音乐和 3D 预览的环境光素材使用原文件在同源托管。
+部署包的前端来自上游锁定提交。语音转录与回忆形态分析读取 `OPENAI_API_KEY`，文稿润色读取 `ANTHROPIC_API_KEY`。本地扫码分享图存在进程内，生产端以 Pages 的 `MEMORY_CARDS` KV 绑定提供一天有效的私有图卡链接。背景音乐和 3D 预览的环境光素材使用原文件在同源托管。当前生产环境未配置模型密钥。内置示例可以用于选片、塑形和保存。
 
 ![桌面首页](docs/media/desktop-home.webp)
 ![3D 回忆展柜](docs/media/desktop-gallery.webp)

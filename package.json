@@ -2,7 +2,7 @@
   "name": "nijimu-clone",
   "private": true,
   "scripts": {
-    "dev": "npm run build:lab --silent && node scripts/preview.mjs",
+    "dev": "node scripts/serve.mjs",
     "build:lab": "node scripts/build-lab.mjs",
     "build:deploy": "node scripts/prepare-deploy.mjs",
     "site": "node scripts/preview.mjs",

@@ -1,0 +1,63 @@
+{
+  "provider": "Cloudflare Pages",
+  "productionUrl": "https://nijimu-clone.pages.dev/",
+  "deploymentId": "5e1bcb30-af6d-4ad2-b630-1578df9ffdb5",
+  "deploymentUrl": "https://5e1bcb30.nijimu-clone.pages.dev",
+  "branch": "main",
+  "deployedCommit": "7a8b598dc0df2d3e2d3475add98195f8cc16f5a7",
+  "buildCommand": "npm run build:deploy",
+  "output": "dist",
+  "runtime": "Pages Functions",
+  "memoryCards": {
+    "binding": "MEMORY_CARDS",
+    "storage": "Workers KV",
+    "expirationSeconds": 86400
+  },
+  "modelProviders": {
+    "OpenAI": "未绑定密钥",
+    "Anthropic": "未绑定密钥"
+  },
+  "browser": {
+    "routes": [
+      "/",
+      "/memory",
+      "/memory/pond",
+      "/record/descent/shape",
+      "/?lang=zh",
+      "/__lab/effects/watercolor/"
+    ],
+    "interaction": [
+      "聚墨至 WebGL 展柜",
+      "拒绝摄像头后鼠标塑形",
+      "Dialkit 水彩预设与重播"
+    ],
+    "localToProductionFrameComparison": {
+      "desktop-home": {
+        "avgRgbDifference": 0.438,
+        "pixelsAnyChannelDeltaGt20Percent": 0.075
+      },
+      "desktop-gallery": {
+        "avgRgbDifference": 0.072,
+        "pixelsAnyChannelDeltaGt20Percent": 0.0
+      },
+      "mobile-home": {
+        "avgRgbDifference": 9.153,
+        "pixelsAnyChannelDeltaGt20Percent": 18.189
+      },
+      "ink": {
+        "avgRgbDifference": 0.498,
+        "pixelsAnyChannelDeltaGt20Percent": 0.049
+      },
+      "desktop-pond": {
+        "avgRgbDifference": 0.219,
+        "pixelsAnyChannelDeltaGt20Percent": 0.0
+      },
+      "desktop-shape": {
+        "avgRgbDifference": 0.183,
+        "pixelsAnyChannelDeltaGt20Percent": 0.067
+      }
+    },
+    "sampledConsoleErrors": 0,
+    "transportNote": "重试前偶发 TLS 中断。Dialkit 的 Geist Mono CSS 遇过短暂网络失败，浏览器有本地等宽回退。最终成功采样无页面错误。"
+  }
+}

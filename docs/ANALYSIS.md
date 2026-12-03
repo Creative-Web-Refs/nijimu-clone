@@ -37,6 +37,10 @@ Echo Zhou 在项目分享中提到，她和朋友花了约半年做 Nijimu，并
 
 迁移时，把 [实验入口](../lab/effects/watercolor/field.tsx) 和 `original/` 中的渲染组件与参数移入 React 宿主。为每块颜料提供一个定位元素与一组颜色、浓度、种子和透明度，将其 DOM ref 传给渲染器。容器随画布一起缩放，等待 `onReady` 决定显示 WebGL 还是静态色斑。组件卸载时回收动画循环与绘制资源。切换方案后移动指针即可观察改变。
 
+## 素材与署名
+
+作品由 Nicole Wei、Echo Zhou、Mavis Zhang 和 Yokis Bai 创作。上游鸣谢同时列出 shadcn/ui 和 Unsplash。复刻保留原版器皿内的照片和音轨。列表视图的环境光来自 Greg Zaal 的 Potsdamer Platz HDRI，经 drei-assets 的固定版本加载。 [上游鸣谢](https://github.com/Mavix237/nijimu/blob/a64ef29108e26a5be8a94c067de6974131f15acc/ATTRIBUTIONS.md) · [Poly Haven 素材页](https://polyhaven.com/a/potsdamer_platz)
+
 ## 部署差异与验收边界
 
 - Pages 提供 SPA 深层路径回退和同源 `/api/*`。保留了静态 `/memory` 的独立头信息和原版文案。GitHub Pages 的 `404.html` 跳转页由 Pages 的托管规则取代。

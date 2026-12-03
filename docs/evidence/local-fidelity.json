@@ -246,12 +246,25 @@
         900
       ],
       "meanAbsoluteRgbDifference": 0.259,
-      "pixelsAnyChannelDeltaGt20Percent": 0.0
+      "pixelsAnyChannelDeltaGt20Percent": 0
     }
   },
   "frameMethod": "同设备档与随机种子，以可交互或同动画阶段截取。水彩、caption 波动和玻璃仍随时间推进。",
   "interaction": "原站与本地均采到聚墨阶段，随后进入 /memory。",
   "lab": "独立 WebGL2、Dialkit、四个预设与重播已运行。",
   "localApi": "图卡 JPEG 的 POST/GET、24 小时时间戳、无效输入边界、无密钥响应已验证。",
-  "deviceLimits": "摄像头授权弹窗和鼠标替代路径已验；实际人手、实时语音供应商调用没有做端到端验证。"
+  "deviceLimits": "摄像头授权弹窗和鼠标替代路径已验；实际人手、实时语音供应商调用没有做端到端验证。",
+  "sampleMemoryFlow": [
+    "内置示例转写稿",
+    "选片",
+    "长按下潜",
+    "形状",
+    "节律",
+    "距离",
+    "染色",
+    "命名",
+    "PNG 下载",
+    "刷新后会话保留"
+  ],
+  "pagesLocalPreview": "Wrangler Functions 编译通过。路由以及合成图卡的本地 KV 写入、逐字节读回均通过。"
 }

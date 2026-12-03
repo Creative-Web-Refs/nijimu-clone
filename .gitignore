@@ -1,6 +1,5 @@
 node_modules/
 .DS_Store
-.clone/work/
 dist/
 dist.manifest.json
 .wrangler/
@@ -13,10 +12,8 @@ dist.manifest.json
 coverage/
 *.log
 *.tmp
-
 .env
 .env.*
 .dev.vars
 .dev.vars.*
-
 .clone/

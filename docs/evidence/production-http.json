@@ -1,0 +1,108 @@
+{
+  "url": "https://nijimu-clone.pages.dev",
+  "routes": {
+    "/": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/memory": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/memory/pond": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/memory/scroll": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/record/start": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/record/descent/shape": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/record/descent/rhythm": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/record/descent/distance": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/record/descent/color": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/record/name": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/__lab/": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/__lab/replay/watercolor.html": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/__lab/effects/watercolor/": {
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    }
+  },
+  "assets": {
+    "/assets/index-BlnYIBSr.js": {
+      "status": 200,
+      "type": "application/javascript",
+      "sha256": "7b8543030bdbe25d8858d28d6357465f00b5e727a1ecc872042ce3e24233f88f"
+    },
+    "/assets/index-DCQE2S3V.css": {
+      "status": 200,
+      "type": "text/css; charset=utf-8",
+      "sha256": "bbf2c34ff29e7d0dd89016494bcac9d70f55f86a2c4494ccf4fd4b96881464cc"
+    },
+    "/assets/GenRyuMin2TW-Regular-zh-DiNV0ng5.woff": {
+      "status": 200,
+      "type": "font/woff",
+      "sha256": "7670d9bd0683799a76d913497a16806161eb3a48ee18fb21f855a7b181ff0ef5"
+    },
+    "/assets/vision_wasm_internal-DLLudqmV.wasm": {
+      "status": 200,
+      "type": "application/wasm",
+      "sha256": "75a31eb26e007d6d72ba654da9a91b529dc5e309f52fa0ef529e6b574f92ce89"
+    },
+    "/vendor/audio/somber-springtime.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "sha256": "4d70df2e5313444bd76f40e57cc6c5207b0149513d8bd6752a0df85e8d0f9243"
+    },
+    "/vendor/hdri/potsdamer_platz_1k.hdr": {
+      "status": 200,
+      "type": "application/octet-stream",
+      "sha256": "7afe4c2f9700ee78c7477c53fa355463d7dda1fdede401432d6b5f9ff0a95696"
+    },
+    "/__lab/effects/watercolor/field-generated.js": {
+      "status": 200,
+      "type": "application/javascript",
+      "sha256": "e729a04c54f4b781ff353a0d39602ffcddd203a9ba7dad5b10dbc0535803760a"
+    },
+    "/__lab/effects/watercolor/field-generated.css": {
+      "status": 200,
+      "type": "text/css; charset=utf-8",
+      "sha256": "69da3c9228a9a283ce3e51c99137641752f7c1580b305af23aa9e29bb9b20c9c"
+    }
+  },
+  "api": {
+    "sharePost": 200,
+    "shareGet": 200,
+    "keepRoute": 200,
+    "expirationHours": 24,
+    "preservedBytes": true,
+    "invalidPolish": 400
+  },
+  "rangeNote": "Pages 对带 Range 的 MP3、WASM 和 HDR 请求返回完整 200；每个响应均与发布文件逐字节相同。本地预览的 WASM 206 另有验证。"
+}
