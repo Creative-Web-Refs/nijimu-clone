@@ -1,0 +1,45 @@
+{
+  "source": "https://www.nijimu.space/",
+  "revision": "a64ef29108e26a5be8a94c067de6974131f15acc",
+  "upstreamBuild": "pnpm install --frozen-lockfile && pnpm build",
+  "assetsCount": 110,
+  "verifiedProductionResponses": {
+    "index.html": {
+      "upstreamSha256": "50c176eb8a96718988688843c25318176655eaaa5acbcce3458a640e7966d7c7",
+      "deployedMirrorSha256": "50c176eb8a96718988688843c25318176655eaaa5acbcce3458a640e7966d7c7"
+    },
+    "memory.html": {
+      "upstreamSha256": "01d7606b195fa400578ec959eb5e5f507322dc1f8aec9d4b0df96b6ae5c44641",
+      "deployedMirrorSha256": "01d7606b195fa400578ec959eb5e5f507322dc1f8aec9d4b0df96b6ae5c44641"
+    },
+    "assets/index-DCQE2S3V.css": {
+      "upstreamSha256": "bbf2c34ff29e7d0dd89016494bcac9d70f55f86a2c4494ccf4fd4b96881464cc",
+      "deployedMirrorSha256": "bbf2c34ff29e7d0dd89016494bcac9d70f55f86a2c4494ccf4fd4b96881464cc"
+    },
+    "assets/index-BlnYIBSr.js": {
+      "upstreamSha256": "dd7e3ba145580b3b891b08067ace6f7dd66c711c79d26e550cffb3ccadb85fb7",
+      "deployedMirrorSha256": "7b8543030bdbe25d8858d28d6357465f00b5e727a1ecc872042ce3e24233f88f"
+    }
+  },
+  "hostingAdjustments": [
+    {
+      "file": "assets/index-BlnYIBSr.js",
+      "adjustment": "将原声 MP3 地址映射为同源文件"
+    },
+    {
+      "file": "assets/SceneViewer-BQ80f4RC.js",
+      "adjustment": "将原版 HDR 地址映射为同源文件",
+      "beforeSha256": "093c1e29faf8f39cb7f0d4f31db03a6f35356e2f24466377e16f2e25fa2d4808",
+      "afterSha256": "21029bf0371f0d279a58876bbb6bbf9434059afc384dc72bcd2333310acf00c1"
+    },
+    {
+      "file": "404.html",
+      "adjustment": "GitHub Pages 的 404 跳转页由 Cloudflare Pages 的 SPA 路由替代"
+    }
+  ],
+  "mirroredExternalAssets": {
+    "vendor/hdri/potsdamer_platz_1k.hdr": "7afe4c2f9700ee78c7477c53fa355463d7dda1fdede401432d6b5f9ff0a95696",
+    "vendor/audio/somber-springtime.mp3": "4d70df2e5313444bd76f40e57cc6c5207b0149513d8bd6752a0df85e8d0f9243"
+  },
+  "onlineFallback": "仅不支持 DecompressionStream 时，MediaPipe 使用 Google 提供的同一手部模型。"
+}

@@ -1,0 +1,10 @@
+html, body, #root { margin: 0; min-height: 100%; font: 15px/1.5 system-ui, sans-serif; color: #36363b; }
+body { background: #edecec; }
+.stage { position: fixed; inset: 0; isolation: isolate; overflow: hidden; }
+.stage canvas, .vignette { position: absolute; inset: 0; pointer-events: none; }
+.wash { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; }
+.controls { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 18px; padding-right: 30px; }
+h1 { margin: 0; font-size: 1rem; font-weight: 550; }
+a { color: inherit; text-underline-offset: .2em; }
+button, select { font: inherit; color: inherit; padding: 5px 8px; background: #f9f8f7; border: 1px solid #bcb9bb; border-radius: 5px; }
+.help { position: fixed; bottom: 6px; left: 18px; width: min(37ch, calc(100vw - 36px)); }

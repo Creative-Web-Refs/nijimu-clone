@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "skill": "yah-web-clone",
+  "skillVersion": "3.8",
+  "name": "nijimu-clone",
+  "url": "https://www.nijimu.space",
+  "mode": "full",
+  "effect": "",
+  "authorization": "explicitly-authorized",
+  "paths": {
+    "runnableMirror": "site",
+    "runnableLab": "lab",
+    "humanDocs": "docs",
+    "evidence": "docs/evidence",
+    "publishOutput": "dist",
+    "publishManifest": "dist.manifest.json"
+  },
+  "contract": {
+    "runnableFromRoot": true,
+    "humanLanguage": "zh-CN",
+    "preserveSourceContentLanguage": true,
+    "fidelity": "site-1-to-1",
+    "analysis": true,
+    "keyScreenshots": true,
+    "motionRecording": "optional-low-priority",
+    "gui": "dialkit-if-useful",
+    "presets": "required-for-tunable-effects"
+  },
+  "catalog": {
+    "schemaVersion": 2,
+    "tags": {
+      "technology": [
+        "threejs",
+        "webgl2",
+        "glsl",
+        "react",
+        "mediapipe"
+      ],
+      "capability": [
+        "interactive-3d",
+        "fluid-simulation",
+        "gesture-tracking",
+        "motion-design"
+      ],
+      "visualStyle": [
+        "east-asian-aesthetics",
+        "watercolor",
+        "monochrome",
+        "dreamlike"
+      ],
+      "subject": [
+        "memory",
+        "interactive-art"
+      ]
+    },
+    "facets": {
+      "artifact": [
+        "interactive-experience"
+      ],
+      "assetType": [
+        "photo",
+        "font",
+        "audio",
+        "wasm"
+      ],
+      "industry": [],
+      "palette": [
+        "neutral",
+        "muted"
+      ],
+      "platform": [
+        "web"
+      ],
+      "builder": [
+        "custom"
+      ]
+    },
+    "keywords": [
+      "东方美学",
+      "留白",
+      "黑白",
+      "梦幻",
+      "回忆",
+      "水彩",
+      "玻璃器皿",
+      "胶片",
+      "手势追踪"
+    ]
+  },
+  "limits": {
+    "maxProjectSizeMB": 250,
+    "maxSingleFileMB": 25,
+    "maxRecordingSeconds": 12
+  },
+  "delivery": {
+    "githubOrg": "Creative-Web-Refs",
+    "repoVisibility": "private",
+    "docsLanguage": "zh-CN",
+    "publishMode": "direct-main",
+    "deploymentProvider": "cloudflare-pages",
+    "publishTargets": [
+      "github",
+      "cloudflare"
+    ],
+    "publishLayout": "site-with-lab",
+    "labMountPath": "__lab",
+    "labBuildCommand": "",
+    "labOutputDir": "",
+    "githubTopics": [
+      "threejs",
+      "webgl2",
+      "glsl",
+      "mediapipe",
+      "watercolor",
+      "memory",
+      "interactive-art",
+      "east-asian-aesthetics"
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "browser": "Chromium / Apple Metal",
+  "matrix": {
+    "desktop": {
+      "home": {
+        "route": "/",
+        "http": 200,
+        "webglDrawCalls": 252,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/",
+        "originalErrors": []
+      },
+      "gallery": {
+        "route": "/memory",
+        "http": 200,
+        "webglDrawCalls": 345,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/memory",
+        "originalErrors": []
+      },
+      "pond": {
+        "route": "/memory/pond",
+        "http": 200,
+        "webglDrawCalls": 181,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/memory/pond",
+        "originalErrors": []
+      },
+      "shape": {
+        "route": "/record/descent/shape",
+        "http": 200,
+        "webglDrawCalls": 303,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": false,
+        "originalRoute": "/record/descent/shape",
+        "originalErrors": []
+      }
+    },
+    "tablet": {
+      "home": {
+        "route": "/",
+        "http": 200,
+        "webglDrawCalls": 294,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/",
+        "originalErrors": []
+      },
+      "gallery": {
+        "route": "/memory",
+        "http": 200,
+        "webglDrawCalls": 285,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/memory",
+        "originalErrors": []
+      },
+      "color": {
+        "route": "/record/descent/color",
+        "http": 200,
+        "webglDrawCalls": 320,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": false,
+        "originalRoute": "/record/descent/color",
+        "originalErrors": []
+      }
+    },
+    "mobile": {
+      "home": {
+        "route": "/",
+        "http": 200,
+        "webglDrawCalls": 186,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/",
+        "originalErrors": [
+          "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "gallery": {
+        "route": "/memory",
+        "http": 200,
+        "webglDrawCalls": 413,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/memory",
+        "originalErrors": []
+      },
+      "pond": {
+        "route": "/memory/pond",
+        "http": 200,
+        "webglDrawCalls": 189,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/memory/pond",
+        "originalErrors": []
+      },
+      "rhythm": {
+        "route": "/record/descent/rhythm",
+        "http": 200,
+        "webglDrawCalls": 339,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": false,
+        "originalRoute": "/record/descent/rhythm",
+        "originalErrors": []
+      }
+    },
+    "extended": {
+      "record": {
+        "route": "/record/start",
+        "http": 200,
+        "webglDrawCalls": 249,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/record/start",
+        "originalErrors": []
+      },
+      "transcript": {
+        "route": "/record/transcript",
+        "http": 200,
+        "webglDrawCalls": 243,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": false,
+        "originalRoute": "/record/transcript",
+        "originalErrors": []
+      },
+      "photo": {
+        "route": "/record/descent",
+        "http": 200,
+        "webglDrawCalls": 248,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/record/descent",
+        "originalErrors": []
+      },
+      "distance": {
+        "route": "/record/descent/distance",
+        "http": 200,
+        "webglDrawCalls": 416,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/record/descent/distance",
+        "originalErrors": []
+      },
+      "name": {
+        "route": "/record/name",
+        "http": 200,
+        "webglDrawCalls": 230,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/record/name",
+        "originalErrors": []
+      },
+      "scroll": {
+        "route": "/memory/scroll",
+        "http": 200,
+        "webglDrawCalls": 630,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [
+          [
+            "http://127.0.0.1:4175/vendor/hdri/potsdamer_platz_1k.hdr",
+            "net::ERR_ABORTED"
+          ]
+        ],
+        "copyMatchesSource": true,
+        "originalRoute": "/memory/scroll",
+        "originalErrors": []
+      },
+      "revisit": {
+        "route": "/memory/scroll",
+        "http": 200,
+        "webglDrawCalls": 657,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/memory/scroll",
+        "originalErrors": []
+      },
+      "site-lab": {
+        "route": "/lab/gallery",
+        "http": 200,
+        "webglDrawCalls": 387,
+        "pageAndConsoleErrors": [],
+        "failedRequests": [],
+        "copyMatchesSource": true,
+        "originalRoute": "/lab/gallery",
+        "originalErrors": []
+      }
+    }
+  },
+  "settledFrames": {
+    "desktop-home": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "meanAbsoluteRgbDifference": 0.631,
+      "pixelsAnyChannelDeltaGt20Percent": 0.079
+    },
+    "desktop-gallery": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "meanAbsoluteRgbDifference": 0.139,
+      "pixelsAnyChannelDeltaGt20Percent": 0.093
+    },
+    "mobile-home": {
+      "viewport": [
+        390,
+        844
+      ],
+      "meanAbsoluteRgbDifference": 3.638,
+      "pixelsAnyChannelDeltaGt20Percent": 3.687
+    },
+    "ink": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "meanAbsoluteRgbDifference": 1.885,
+      "pixelsAnyChannelDeltaGt20Percent": 6.119
+    },
+    "desktop-pond": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "meanAbsoluteRgbDifference": 0.259,
+      "pixelsAnyChannelDeltaGt20Percent": 0.0
+    }
+  },
+  "frameMethod": "同设备档与随机种子，以可交互或同动画阶段截取。水彩、caption 波动和玻璃仍随时间推进。",
+  "interaction": "原站与本地均采到聚墨阶段，随后进入 /memory。",
+  "lab": "独立 WebGL2、Dialkit、四个预设与重播已运行。",
+  "localApi": "图卡 JPEG 的 POST/GET、24 小时时间戳、无效输入边界、无密钥响应已验证。",
+  "deviceLimits": "摄像头授权弹窗和鼠标替代路径已验；实际人手、实时语音供应商调用没有做端到端验证。"
+}

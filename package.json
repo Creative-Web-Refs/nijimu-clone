@@ -1,0 +1,22 @@
+{
+  "name": "nijimu-clone",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build:lab --silent && node scripts/preview.mjs",
+    "build:lab": "node scripts/build-lab.mjs",
+    "build:deploy": "node scripts/prepare-deploy.mjs",
+    "site": "node scripts/preview.mjs",
+    "lab": "npm run dev"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.111.0"
+  },
+  "devDependencies": {
+    "dialkit": "2.0.2",
+    "esbuild": "0.25.12",
+    "motion": "14.3.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  }
+}

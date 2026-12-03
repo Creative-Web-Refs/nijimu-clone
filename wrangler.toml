@@ -1,0 +1,7 @@
+name = "nijimu-clone"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-03"
+
+[[kv_namespaces]]
+binding = "MEMORY_CARDS"
+id = "53f1732c96754c0eb23700d553f3ada6"

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "generator": "yah-web-clone/discover",
+  "updatedAt": "2026-12-03T03:00:42.377Z",
+  "runs": [
+    {
+      "id": "d9c5ccc9-58ee-4875-9165-6a6ba2270143",
+      "startedAt": "2026-12-03T03:00:42.366Z",
+      "scopes": [
+        "code"
+      ],
+      "queries": [
+        "nijimu",
+        "nijimu.space"
+      ],
+      "offline": false,
+      "candidateIds": [
+        "f58f26264483",
+        "cae3b82a3139",
+        "34d1d71d6adc",
+        "e7d33a4e1a6f",
+        "28a457a40b83"
+      ],
+      "errors": [
+        "Get \"https://api.github.com/search/repositories?per_page=12&q=nijimu.space\": EOF",
+        "npm search failed for \"nijimu\": fetch failed"
+      ],
+      "completeness": "partial"
+    }
+  ],
+  "candidates": [
+    {
+      "scope": "code",
+      "provider": "github",
+      "kind": "repository",
+      "title": "climate1030kk/nijiMusicGame",
+      "url": "https://github.com/climate1030kk/nijiMusicGame",
+      "description": "",
+      "query": "nijimu",
+      "baseScore": 2,
+      "metadata": {
+        "homepage": "",
+        "language": "C#",
+        "archived": false
+      },
+      "id": "f58f26264483",
+      "score": 10,
+      "reasons": [
+        "匹配 nijimu"
+      ]
+    },
+    {
+      "scope": "code",
+      "provider": "github",
+      "kind": "repository",
+      "title": "jhomiljay07-design/nijimura",
+      "url": "https://github.com/jhomiljay07-design/nijimura",
+      "description": "",
+      "query": "nijimu",
+      "baseScore": 2,
+      "metadata": {
+        "homepage": "",
+        "language": "",
+        "archived": false
+      },
+      "id": "cae3b82a3139",
+      "score": 10,
+      "reasons": [
+        "匹配 nijimu"
+      ]
+    },
+    {
+      "scope": "code",
+      "provider": "github",
+      "kind": "repository",
+      "title": "jhomiljay07-design/nijimura11",
+      "url": "https://github.com/jhomiljay07-design/nijimura11",
+      "description": "",
+      "query": "nijimu",
+      "baseScore": 2,
+      "metadata": {
+        "homepage": "",
+        "language": "",
+        "archived": false
+      },
+      "id": "34d1d71d6adc",
+      "score": 10,
+      "reasons": [
+        "匹配 nijimu"
+      ]
+    },
+    {
+      "scope": "code",
+      "provider": "github",
+      "kind": "repository",
+      "title": "Mavix237/nijimu",
+      "url": "https://github.com/Mavix237/nijimu",
+      "description": "Nijimu is a speculative memory wellness tool for the quiet losses. the friendships that faded, the places you left behind, the versions of yourself you've grown out of.",
+      "query": "nijimu",
+      "baseScore": 2,
+      "metadata": {
+        "homepage": "http://mavix237.github.io/nijimu/",
+        "language": "TypeScript",
+        "archived": false
+      },
+      "id": "e7d33a4e1a6f",
+      "score": 10,
+      "reasons": [
+        "匹配 nijimu"
+      ]
+    },
+    {
+      "scope": "code",
+      "provider": "github",
+      "kind": "repository",
+      "title": "Mavix237/nijimu-3D",
+      "url": "https://github.com/Mavix237/nijimu-3D",
+      "description": "",
+      "query": "nijimu",
+      "baseScore": 2,
+      "metadata": {
+        "homepage": "",
+        "language": "TypeScript",
+        "archived": false
+      },
+      "id": "28a457a40b83",
+      "score": 10,
+      "reasons": [
+        "匹配 nijimu"
+      ]
+    }
+  ]
+}
