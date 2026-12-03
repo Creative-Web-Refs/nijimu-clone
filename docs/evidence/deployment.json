@@ -97,5 +97,42 @@
       "/__lab/effects/memory-materials/renderer.js": "4e6f4c4c49e5d0e0f28fbdf5f1052b8f3440c749214dcb1dff807a1124c40c9e",
       "/__lab/effects/memory-materials/snow.jpg": "d981396874ca36b0effa3913f4e06c4d487cb760abd2e10c846544729c108413"
     }
+  },
+  "photoStudy": {
+    "deployedCommit": "2f95653ec27b46819d94908f437a7ab97fbb670e",
+    "deploymentId": "f5ad3764-f0b7-4f08-9ad4-59be25180602",
+    "deploymentUrl": "https://f5ad3764.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-materials/?photo=rain&view=compare",
+    "generatedPhotos": [
+      "home",
+      "rain",
+      "friends",
+      "shore"
+    ],
+    "referencePhoto": "snow",
+    "browserCheckedViewports": [
+      1440,
+      768,
+      390
+    ],
+    "browserChecks": [
+      "五张照片可依次切换",
+      "三种绘制与进度同步",
+      "原片与材质互切",
+      "播放和键盘",
+      "原片直链",
+      "快速切换取最新照片"
+    ],
+    "productionSha256": {
+      "/": "50c176eb8a96718988688843c25318176655eaaa5acbcce3458a640e7966d7c7",
+      "/memory": "01d7606b195fa400578ec959eb5e5f507322dc1f8aec9d4b0df96b6ae5c44641",
+      "/__lab/": "14bdcd5dfea90b7ea01fd998df46c137dff77cfee1de69649058cdb6d1a9a409",
+      "/__lab/effects/memory-materials/": "0224a8748cd3c5ca87c08fb48407270c4070143de5a9a46916d9886a3b3d7041",
+      "/__lab/effects/memory-materials/materials.js": "31321e1b8a3906d946ac1d95039154e335710e604c9bf7961ba8dcb68aea96c6",
+      "/__lab/effects/memory-materials/photos/home.webp": "cd87a6f8f6a0072d85a36f0489713cde0f342044c22c8bb1906adf011ba69007",
+      "/__lab/effects/memory-materials/photos/rain.webp": "2cc801637f11b5001fd8c92e7292ddd8e6f52a8e55abc651297f5e16071dd65f",
+      "/__lab/effects/memory-materials/photos/friends.webp": "c95f44d67fc76ff5095ff842c329d75488a1b1ee8ac11a203b08dda131fb82f7",
+      "/__lab/effects/memory-materials/photos/shore.webp": "998d4c6a8e9ab516d893e5d01a9e5eb3ceeb431f65095708bc25dbfd6406326c"
+    }
   }
 }
