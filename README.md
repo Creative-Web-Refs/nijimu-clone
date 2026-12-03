@@ -3,10 +3,12 @@
 Nijimu 是 Nicole Wei、Echo Zhou、Mavis Zhang 和 Yokis Bai 创作的互动记忆雕塑。这个项目复刻站点，保留首页水彩、3D 回忆展柜、水面录音与下潜塑形，并收录独立的水彩实验和中文研究。
 
 - [生产站点](https://nijimu-clone.pages.dev/)
+- [风格对照实验](https://nijimu-clone.pages.dev/__lab/effects/memory-materials/?view=compare)
 - [在线水彩实验](https://nijimu-clone.pages.dev/__lab/effects/watercolor/)
 - [原站](https://www.nijimu.space/)
 - [私有 GitHub 仓库](https://github.com/Creative-Web-Refs/nijimu-clone)
-- [美学与实现分析](docs/ANALYSIS.md)
+- [留白、材料与风格研究](docs/AESTHETICS.md)
+- [原版镜像与实现分析](docs/ANALYSIS.md)
 - [验收与发布记录](docs/evidence/)
 
 <!-- yah-catalog:start -->

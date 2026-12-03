@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  background: #edece6;
+  color: #282820;
+  font: 15px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --muted: #58584c;
+  --rule: #c5c3b8;
+  --focus: #956331;
+  --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: .28em; }
+button, input { font: inherit; accent-color: #686442; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.masthead, main { width: min(1320px, 100% - 112px); margin-inline: auto; }
+.masthead {
+  min-height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+.masthead nav { display: flex; gap: clamp(14px, 3vw, 36px); color: var(--muted); font-size: 13px; }
+.wordmark { font: 24px/1 Georgia, serif; text-decoration: none; }
+.wordmark span { margin-left: 4px; font: 11px/1 system-ui, sans-serif; color: var(--muted); }
+.intro { margin: clamp(32px, 6vh, 70px) 0 clamp(26px, 4vh, 46px); display: flex; gap: 18px 44px; align-items: end; justify-content: space-between; }
+h1 { margin: 0; font: 500 clamp(37px, 5.3vw, 79px)/1.08 var(--serif); letter-spacing: -.05em; }
+.intro p { max-width: 22em; margin: 0 0 .3em; color: var(--muted); }
+.layout { display: grid; grid-template-columns: minmax(200px, 242px) minmax(0, 1fr); gap: clamp(24px, 4vw, 68px); }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0 0 10px; width: 100%; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--rule); }
+.option { display: flex; align-items: start; gap: 11px; padding: 17px 8px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+.option:has(:checked) { background: #e4e2d8; }
+.option input { flex: none; margin: 5px 0 0; }
+.option b, .option small { display: block; }
+.option b { font: 600 19px/1.35 var(--serif); }
+.option small { color: var(--muted); margin-top: 5px; font-size: 12px; }
+.plates { display: grid; background: #191919; }
+canvas:focus-visible { outline-offset: -4px; }
+.plates[aria-busy="true"] { aspect-ratio: 8 / 5; }
+.plates.is-comparing { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #bbb8ab; border: 1px solid #bbb8ab; }
+.plates figure { margin: 0; min-width: 0; }
+canvas { display: block; width: 100%; aspect-ratio: 8 / 5; touch-action: pan-y; }
+figcaption { display: none; padding: 8px 12px; font: 14px/1.5 var(--serif); color: #27251d; background: #eceae0; }
+.is-comparing figcaption { display: block; }
+.tools { display: flex; align-items: center; gap: 10px 15px; padding-bottom: 11px; }
+.tools button { padding: 7px 13px; min-height: 40px; background: transparent; border: 1px solid #939183; color: inherit; white-space: nowrap; }
+.tools button:hover, .tools button[aria-pressed="true"] { background: #ddd8c8; }
+.tools button:disabled { opacity: .45; cursor: default; }
+.timeline { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 9px; min-width: 0; color: var(--muted); font-size: 12px; }
+.timeline span, output { white-space: nowrap; }
+.timeline input { flex: 1; min-width: 36px; width: 100%; min-height: 40px; }
+output { font: 12px/1 ui-monospace, monospace; width: 4ch; text-align: right; }
+.hint, .error { margin: 11px 0 34px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .masthead, main { width: calc(100% - 52px); }
+  .layout { grid-template-columns: minmax(156px, 180px) minmax(0, 1fr); gap: 22px; }
+}
+@media (max-width: 690px) {
+  .masthead, main { width: calc(100% - 32px); }
+  .intro { display: block; }
+  .intro p { margin: 15px 0 0; }
+  .layout { display: block; }
+  fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 15px; }
+  .option { padding: 12px 4px; gap: 4px; }
+  .option b { font-size: clamp(14px, 4vw, 17px); }
+  .option small { display: none; }
+  .plates.is-comparing { grid-template-columns: 1fr; }
+  .tools { flex-wrap: wrap; padding-block: 8px; }
+  .timeline { order: 3; flex-basis: 100%; }
+}

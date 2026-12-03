@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同一段回忆，三种材料 · Nijimu Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./materials.css">
+  <script src="./materials.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="../../">nijimu <span>Lab</span></a>
+    <nav aria-label="其他实验">
+      <a href="../watercolor/">原版水彩</a>
+      <a href="../../replay/watercolor.html">原站回放</a>
+    </nav>
+  </header>
+  <main>
+    <header class="intro">
+      <h1>同一段回忆<span>，</span><br>三种材料</h1>
+      <p>一张雪山照片。试着改变它显现的方式，观察哪些细节先被看见，哪些会留下。</p>
+    </header>
+    <div class="layout">
+      <section class="controls" aria-label="实验设置">
+        <fieldset>
+          <legend>材料</legend>
+          <label class="option">
+            <input type="radio" name="material" value="silver" checked>
+            <span><b>银盐显影</b><small>光逐渐把画面显出来</small></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="material" value="depth">
+            <span><b>夜海等深线</b><small>波纹让深度短暂可见</small></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="material" value="paper">
+            <span><b>纸面压印</b><small>侧光照出浅浅的痕迹</small></span>
+          </label>
+        </fieldset>
+      </section>
+      <section class="viewer" aria-label="材质画面">
+        <div class="tools">
+          <button type="button" id="replay" disabled>从头播放</button>
+          <label class="timeline" for="progress">
+            <span>显现进度</span>
+            <input id="progress" type="range" min="0" max="100" value="100" disabled>
+            <output id="readout" for="progress">100%</output>
+          </label>
+          <button type="button" id="compare" aria-pressed="false" disabled>并排对照</button>
+        </div>
+        <div class="plates" id="plates" data-selected="silver" aria-busy="true">
+          <figure data-material="silver">
+            <canvas tabindex="0" aria-describedby="hint" width="560" height="350" aria-label="雪山照片在黑白银盐颗粒中显现"></canvas>
+            <figcaption>银盐显影</figcaption>
+          </figure>
+          <figure data-material="depth" hidden>
+            <canvas tabindex="0" aria-describedby="hint" width="560" height="350" aria-label="雪山轮廓以青蓝色等深线显现"></canvas>
+            <figcaption>夜海等深线</figcaption>
+          </figure>
+          <figure data-material="paper" hidden>
+            <canvas tabindex="0" aria-describedby="hint" width="560" height="350" aria-label="雪山照片转化为侧光下的纸面浮雕"></canvas>
+            <figcaption>纸面压印</figcaption>
+          </figure>
+        </div>
+        <p class="hint" id="hint">移动光斑，看雪地与人物的边缘如何显影。</p>
+        <p class="error" id="status" role="status" hidden></p>
+        <noscript><p>启用 JavaScript 后可运行材质实验。</p></noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import { build } from "esbuild";
-import { copyFile, mkdir, rm } from "node:fs/promises";
+import { copyFile, cp, mkdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -11,6 +11,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(fixture, { recursive: true });
 await mkdir(path.join(output, "replay"), { recursive: true });
 await Promise.all([
+  cp(path.join(lab, "effects", "memory-materials"), path.join(output, "effects", "memory-materials"), { recursive: true }),
   copyFile(path.join(lab, "index.html"), path.join(output, "index.html")),
   copyFile(path.join(lab, "replay", "watercolor.html"), path.join(output, "replay", "watercolor.html")),
   ...["index.html", "field.css"].map(file => copyFile(path.join(entry, file), path.join(fixture, file))),

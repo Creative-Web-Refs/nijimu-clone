@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "name": "Nijimu 滲む",
+    "description": "原站的材料、节奏和输入关系，以及用于实验变体的约束。",
+    "source_references": [
+      "https://www.nijimu.space/",
+      "https://github.com/Mavix237/nijimu/tree/a64ef29108e26a5be8a94c067de6974131f15acc",
+      "https://x.com/_echozhou/status/2125771360597315730",
+      "https://www.poetic-interaction.com/"
+    ],
+    "created_at": "2026-12-03"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "低彩度纸面与局部色痕",
+      "primary": { "hex": "#f4f5f5", "role": "首页顶端纸色" },
+      "secondary": { "hex": "#ecebeb", "role": "首页底端暖灰纸色" },
+      "accent": { "hex": "#8cabaf", "role": "水彩十组色槽中的雾青蓝" },
+      "surface": { "background": "#edecec", "usage": "展柜地面，与首页纸色连续" }
+    },
+    "typography": {
+      "font_families": { "heading": "Rowan / GenRyuMin2 TW", "body": "Rowan / GenRyuMin2 TW", "chrome": "Switzer" },
+      "font_style_notes": "叙事正文与控件分配不同字族，日期与标题依附于空间中的物件。"
+    },
+    "motion": {
+      "entrance_pattern": "晕染带次序地出现，首屏中央文案约在显影总节奏的 58% 进入。",
+      "exit_pattern": "共用时钟驱动文字退场、团块移动、轮廓填充和玻璃展柜接管。",
+      "duration_scale": { "gallery_transition_ms": 8125, "reduced_motion_ms": 700 }
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["安静", "朦胧", "回望"],
+      "visual_metaphor": "记忆在纸、水和玻璃之间变换存在方式。"
+    },
+    "composition": {
+      "focal_strategy": "少量注脚与单一主要动作把视线留给材料。",
+      "negative_space_role": "纸、水面和空展位提供空间距离。画面先显现，文字后进入，形成时间间隔。"
+    },
+    "interaction_feel": {
+      "feedback_style": "输入改变局部材料状态，扰动消失后材料逐渐回稳。",
+      "loading_style": "首屏先出现第一批墨迹，后续颜料和文案随时间逐步加入。"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "primary_technology": "WebGL2 / Three.js",
+      "fallback_strategy": "优先用浮点目标模拟流体。直接绘制路径仍可显示颜料形状。"
+    },
+    "shader_effects": {
+      "enabled": true,
+      "type": "颜料平流、纸面合成、玻璃折射",
+      "parameters": { "brush_px": 38, "relax_seconds": 1.6, "pressure_iterations": 16, "dye_long_edge": 272 }
+    },
+    "3d_elements": {
+      "enabled": true,
+      "type": "参数化玻璃器皿与内层照片胶片",
+      "geometry": "Gielis 超公式曲面，胶片采用独立网格。",
+      "materials": "玻璃材质取样后景，采用渐淡的地面反射。"
+    }
+  },
+  "variations": {
+    "preserved": ["同一张照片", "同一组显现进度", "少量文字与连续反馈"],
+    "replaceable": ["亮度与色相", "过渡函数", "材料响应与指针映射"],
+    "cases": [
+      { "id": "silver", "name": "银盐显影", "renderer": "Canvas 2D 像素密度曲线与银盐颗粒", "input": "光斑位置" },
+      { "id": "depth", "name": "夜海等深线", "renderer": "Canvas 2D 亮度场等值线与衰减波纹", "input": "波纹中心" },
+      { "id": "paper", "name": "纸面压印", "renderer": "Canvas 2D 高度场有限差分与侧光", "input": "入射方向" }
+    ]
+  }
+}
