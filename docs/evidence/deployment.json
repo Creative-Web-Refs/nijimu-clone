@@ -38,7 +38,7 @@
       },
       "desktop-gallery": {
         "avgRgbDifference": 0.072,
-        "pixelsAnyChannelDeltaGt20Percent": 0.0
+        "pixelsAnyChannelDeltaGt20Percent": 0
       },
       "mobile-home": {
         "avgRgbDifference": 9.153,
@@ -50,7 +50,7 @@
       },
       "desktop-pond": {
         "avgRgbDifference": 0.219,
-        "pixelsAnyChannelDeltaGt20Percent": 0.0
+        "pixelsAnyChannelDeltaGt20Percent": 0
       },
       "desktop-shape": {
         "avgRgbDifference": 0.183,
@@ -59,5 +59,43 @@
     },
     "sampledConsoleErrors": 0,
     "transportNote": "重试前偶发 TLS 中断。Dialkit 的 Geist Mono CSS 遇过短暂网络失败，浏览器有本地等宽回退。最终成功采样无页面错误。"
+  },
+  "labUpdate": {
+    "deployedCommit": "440144cb06811c42cc7dc9e40b898382d527c283",
+    "deploymentId": "b8bc65a6-9f1d-44a0-a49a-c5f77d14573a",
+    "deploymentUrl": "https://b8bc65a6.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-materials/?view=compare",
+    "comparedMaterialIds": [
+      "silver",
+      "depth",
+      "paper"
+    ],
+    "browserCheckedViewports": [
+      1440,
+      768,
+      390
+    ],
+    "browserChecks": [
+      "真实 Canvas 像素随进度变化",
+      "鼠标及触屏输入",
+      "播放和暂停",
+      "并排对照",
+      "直链与减少动态效果"
+    ],
+    "additionalLocalChecks": [
+      "画面方向键",
+      "原版水彩 WebGL 唤起"
+    ],
+    "productionSha256": {
+      "/": "50c176eb8a96718988688843c25318176655eaaa5acbcce3458a640e7966d7c7",
+      "/memory": "01d7606b195fa400578ec959eb5e5f507322dc1f8aec9d4b0df96b6ae5c44641",
+      "/__lab/": "0242ccd822433369ffa0292c85566da610cdf6d69608b93aa370c5282280eba7",
+      "/__lab/effects/watercolor/": "9f0867bfe238fecb968aedfa98a0107818d814cde9b123d3280a3cbdc9d80b24",
+      "/__lab/effects/memory-materials/": "7d384d01ad701eaf586ce0e78f23186e91540b1fbc3e2e6de54900be7f7a4bf7",
+      "/__lab/effects/memory-materials/materials.css": "7a2ca1407d87c02a0f00d5b34e23de3e1564fe454d2ea3789ef84b2fe2e6bd28",
+      "/__lab/effects/memory-materials/materials.js": "a68f3b02a84c85cc16387489d880859dafa70cd43fac5b6a132a2c79dcf3c1c1",
+      "/__lab/effects/memory-materials/renderer.js": "4e6f4c4c49e5d0e0f28fbdf5f1052b8f3440c749214dcb1dff807a1124c40c9e",
+      "/__lab/effects/memory-materials/snow.jpg": "d981396874ca36b0effa3913f4e06c4d487cb760abd2e10c846544729c108413"
+    }
   }
 }
