@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>同一段回忆，三种材料 · Nijimu Lab</title>
+  <title>回忆相册与材质实验 · Nijimu Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./materials.css">
   <script src="./materials.js" type="module"></script>
@@ -18,9 +18,39 @@
   </header>
   <main>
     <header class="intro">
-      <h1>同一段回忆<span>，</span><br>三种材料</h1>
-      <p>一张雪山照片。试着改变它显现的方式，观察哪些细节先被看见，哪些会留下。</p>
+      <h1>回忆的不同显影</h1>
+      <p>先选一张照片，再改变它显现的方式。</p>
     </header>
+    <fieldset class="photos">
+      <legend>照片</legend>
+      <div class="photo-strip">
+        <label class="photo" data-alt="帘后的斜阳照着一张旧木桌和拉开的椅子" data-note="斜阳、杯子和拉开的椅子，让空房间留下刚刚用过的痕迹。">
+          <input type="radio" name="photo" value="home">
+          <img src="./photos/home.webp" alt="" width="1440" height="960">
+          <span>午后空屋</span>
+        </label>
+        <label class="photo" data-alt="隔着雨中的车窗看见一个撑伞的人" data-note="雨水和车窗把街道隔开，能看清的是人影和一小抹灯光。">
+          <input type="radio" name="photo" value="rain">
+          <img src="./photos/rain.webp" alt="" width="1440" height="960">
+          <span>车窗雨夜</span>
+        </label>
+        <label class="photo" data-alt="三位朋友在饭后被闪光灯拍到，正笑着靠向彼此" data-note="直闪让笑脸先于房间被看见，回忆停在他们靠到一起的那一刻。">
+          <input type="radio" name="photo" value="friends">
+          <img src="./photos/friends.webp" alt="" width="1440" height="960">
+          <span>散席之前</span>
+        </label>
+        <label class="photo" data-alt="灰绿海雾中，一段空堤岸伸向一截生锈的栏杆" data-note="海天几乎融为一体，空堤岸只剩栏杆和脚下的湿痕可辨。">
+          <input type="radio" name="photo" value="shore">
+          <img src="./photos/shore.webp" alt="" width="1440" height="960">
+          <span>雾里堤岸</span>
+        </label>
+        <label class="photo" data-alt="一队登山者沿着雪坡的绳索前进" data-note="原站示例。小人物、绳索和宽阔的雪坡构成清楚的远近关系。">
+          <input type="radio" name="photo" value="snow" checked>
+          <img src="./snow.jpg" alt="">
+          <span>原站雪线</span>
+        </label>
+      </div>
+    </fieldset>
     <div class="layout">
       <section class="controls" aria-label="实验设置">
         <fieldset>
@@ -41,6 +71,7 @@
       </section>
       <section class="viewer" aria-label="材质画面">
         <div class="tools">
+          <button type="button" id="original" aria-pressed="false" disabled>看原片</button>
           <button type="button" id="replay" disabled>从头播放</button>
           <label class="timeline" for="progress">
             <span>显现进度</span>
@@ -50,6 +81,7 @@
           <button type="button" id="compare" aria-pressed="false" disabled>并排对照</button>
         </div>
         <div class="plates" id="plates" data-selected="silver" aria-busy="true">
+          <figure id="original-plate" hidden><img id="original-photo" alt="" width="560" height="350"></figure>
           <figure data-material="silver">
             <canvas tabindex="0" aria-describedby="hint" width="560" height="350" aria-label="雪山照片在黑白银盐颗粒中显现"></canvas>
             <figcaption>银盐显影</figcaption>
@@ -63,7 +95,8 @@
             <figcaption>纸面压印</figcaption>
           </figure>
         </div>
-        <p class="hint" id="hint">移动光斑，看雪地与人物的边缘如何显影。</p>
+        <p id="photo-note" class="photo-note"></p>
+        <p class="hint" id="hint">移动光斑，观察画面的显影。</p>
         <p class="error" id="status" role="status" hidden></p>
         <noscript><p>启用 JavaScript 后可运行材质实验。</p></noscript>
       </section>

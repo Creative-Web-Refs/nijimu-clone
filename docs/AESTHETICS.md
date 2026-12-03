@@ -29,6 +29,8 @@ Gielis 超公式控制器皿外壳。照片印在单独的弯曲胶片网格，�
 
 ## Lab 用同一张照片做对照
 
+照片实验加入了四张不同题材和摄影风格的生成图。 [生成照片与观察](MEMORY-PHOTOS.md)
+
 三种方案共享原项目的雪山示例照片、同一组 0–100% 的显现进度，以及移动指针或在触屏上触碰画面。单幅适合观察材质，开启并排对照后，三张图共享同一个进度和指针落点。桌面并列，小屏纵向堆叠。动画播放时长统一为 3.2 秒，进度条也可以直接停在任意一帧。 [风格实验](https://nijimu-clone.pages.dev/__lab/effects/memory-materials/?view=compare) · [设计参数](../design-dna.json)
 
 ![同一张照片的银盐显影、夜海等深线与纸面压印](media/memory-materials-comparison.webp)

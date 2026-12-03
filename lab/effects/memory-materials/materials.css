@@ -74,3 +74,23 @@ output { font: 12px/1 ui-monospace, monospace; width: 4ch; text-align: right; }
   .tools { flex-wrap: wrap; padding-block: 8px; }
   .timeline { order: 3; flex-basis: 100%; }
 }
+
+.intro { margin-block: clamp(24px, 4vh, 44px) clamp(20px, 3vh, 32px); }
+.intro h1 { font-size: clamp(35px, 5vw, 72px); }
+.photos { margin-bottom: 20px; }
+.photo-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 8px; }
+.photo { position: relative; display: grid; gap: 4px; cursor: pointer; min-width: 0; padding: 4px; border: 1px solid transparent; }
+.photo:has(:checked) { border-color: #84816a; background: #e4e2d8; }
+.photo:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.photo img { width: 100%; height: auto; max-height: 90px; aspect-ratio: 8 / 3; object-fit: cover; display: block; }
+.photo span { font-size: 12px; line-height: 1.35; }
+.photo-note { margin: 10px 0 0; color: #39382d; font: 16px/1.5 var(--serif); }
+#original-photo { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; display: block; }
+.plates[aria-busy="true"] canvas, .plates[data-error] canvas { visibility: hidden; }
+@media (max-width: 690px) {
+  .photo-strip { gap: 4px; }
+  .photo { padding: 2px; }
+  .photo img { aspect-ratio: 4 / 3; }
+  .photo span { text-align: center; font-size: 11px; }
+}
