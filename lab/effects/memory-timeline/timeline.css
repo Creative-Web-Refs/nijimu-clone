@@ -3,8 +3,8 @@
 [hidden] { display: none !important; }
 body {
   margin: 0; background: var(--base); color: var(--text);
-  --base: #eee9e3; --text: #322d30; --subtle: #64595c; --line: #c8bcc0;
-  --stage: #e9e3de; --button: #efebe7; --selected: #322d30; --selected-text: #fff5e7; --accent: #735462;
+  --base: #fbf1e2; --text: #332840; --subtle: #655369; --line: #c9b5ad;
+  --stage: #f0d8b5; --button: #fbf1e3; --selected: #453456; --selected-text: #fff6e6; --accent: #75406a;
   --display-font: "Songti SC", "Noto Serif CJK SC", Georgia, serif; --radius: 4px;
 }
 body[data-style="cyber"] {

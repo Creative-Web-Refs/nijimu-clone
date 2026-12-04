@@ -9,7 +9,7 @@ function smooth(n){
   const t=clamp(n,0,1);
   return t*t*(3-2*t);
 }
-const paperBase=new Color(.852,.831,.812), paperGlow=new Color(.984,.972,.945);
+const paperBase=new Color(.944,.849,.713), paperGlow=new Color(1.,.973,.874);
 const nightBase=new Color(.039,.070,.122), nightGlow=new Color(.10,.237,.30);
 const screenVertex=`
   varying vec2 point;
@@ -39,7 +39,7 @@ const screenFragment=`
   void main(){
     float own=coc(texture2D(distanceMap,point).r);
     vec2 pixel=1./resolution;
-    float spread=mix(2.3,13.5,own);
+    float spread=mix(mix(1.25,9.5,own),mix(2.3,13.5,own),dark);
     vec4 bleed=vec4(0.);
     float W=0.;
     for(int i=0;i<18;i++){
@@ -52,14 +52,15 @@ const screenFragment=`
       W+=w;
     }
     vec4 sharp=sampleLayer(point);
-    vec4 layer=mix(sharp,bleed/W,.80*own+.18);
+    float softness=mix(.44*own+.065,.80*own+.18,dark);
+    vec4 layer=mix(sharp,bleed/W,softness);
     float pool=exp(-5.3*pow(length((point-vec2(.51,.51))*vec2(1.,1.24)),2.));
     float fade=pow(length((point-.5)*vec2(1.,1.15)),1.60);
     vec3 space=mix(base,glow,pool*.75);
     space-=dark*.05*fade;
     float grain=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)-.5;
     vec3 picture=space*(1.-layer.a)+layer.rgb;
-    gl_FragColor=vec4(picture+grain*mix(.027,.019,dark),1.);
+    gl_FragColor=vec4(picture+grain*mix(.016,.019,dark),1.);
   }
 `;
 
@@ -206,7 +207,8 @@ export function makeGallery(canvas, entries, onSelect) {
   function render(time){
     const dt=clamp((time-last)/1000,0,.033);
     last=time;
-    if(!theme || document.hidden || (time>renderUntil && !entrance)) return;
+    const settling=!drag && (cursor!==goal || velocity!==0 || wheelAt!==0);
+    if(!theme || document.hidden || (time>renderUntil && !entrance && !settling)) return;
     advanceEntrance(time,dt);
     if(wheelAt && time-wheelAt>100){
       wheelAt=0;
@@ -231,7 +233,7 @@ export function makeGallery(canvas, entries, onSelect) {
       object.position.set(d*2.57+Math.sin(d*.73)*.14+Math.sign(i-entranceIndex)*.46*retreat,
         .05-Math.sin(d*.72)*.29+Math.min(distance,3)*.085+(cyber ? .16 : -.82)*retreat,
         -distance*1.18-distance*distance*.16-(cyber ? 3.8 : 2.9)*retreat);
-      object.scale.setScalar(1+.075*Math.exp(-distance*distance*1.8));
+      object.scale.setScalar(1+(cyber ? .075 : .19)*Math.exp(-distance*distance*1.8));
       object.rotation.set(d*.052-(cyber ? .20 : .31)*retreat,-Math.tanh(d*.65)*.48+.28*retreat,Math.tanh(d*.64)*.115);
       const depth=clamp(distance*.33,0,.82);
       const material=object.userData.uniforms;

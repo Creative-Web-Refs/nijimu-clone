@@ -1,11 +1,11 @@
 import { makeGallery } from "./scene.js";
 
 const memories = [
-  { id:"home", year:"2016", name:"午后空屋", toy:"琥珀瓷釉", pod:"琥珀光谱" },
-  { id:"friends", year:"2018", name:"散席之前", toy:"胭脂玻璃", pod:"紫罗兰光谱" },
-  { id:"rain", year:"2020", name:"车窗雨夜", toy:"雾蓝玻璃", pod:"青蓝光谱" },
-  { id:"snow", year:"2022", name:"原站雪线", toy:"青瓷晶体", pod:"冰蓝光谱" },
-  { id:"shore", year:"2025", name:"雾里堤岸", toy:"海盐玻璃", pod:"碧绿光谱" },
+  { id:"home", year:"2016", name:"午后空屋", toy:"蜜橙釉", pod:"琥珀光谱" },
+  { id:"friends", year:"2018", name:"散席之前", toy:"莓红釉", pod:"紫罗兰光谱" },
+  { id:"rain", year:"2020", name:"车窗雨夜", toy:"蓝紫釉", pod:"青蓝光谱" },
+  { id:"snow", year:"2022", name:"原站雪线", toy:"冰蓝釉", pod:"冰蓝光谱" },
+  { id:"shore", year:"2025", name:"雾里堤岸", toy:"薄荷釉", pod:"碧绿光谱" },
 ].map(memory=>({
   ...memory,
   art: new URL("./art/"+memory.id+".webp",document.baseURI).href,
