@@ -10,7 +10,18 @@ const fixture = path.join(output, "effects", "watercolor");
 await rm(output, { recursive: true, force: true });
 await mkdir(fixture, { recursive: true });
 await mkdir(path.join(output, "replay"), { recursive: true });
+const timeline = path.join(lab, "effects", "memory-timeline");
+const timelineOutput = path.join(output, "effects", "memory-timeline");
+await mkdir(timelineOutput, { recursive: true });
 await Promise.all([
+  ...["index.html", "timeline.css"].map(file => copyFile(path.join(timeline, file), path.join(timelineOutput, file))),
+  build({
+    entryPoints: [path.join(timeline, "timeline.js")],
+    outfile: path.join(timelineOutput, "timeline-generated.js"),
+    bundle: true,
+    format: "esm",
+    minify: true,
+  }),
   cp(path.join(lab, "effects", "memory-materials"), path.join(output, "effects", "memory-materials"), { recursive: true }),
   copyFile(path.join(lab, "index.html"), path.join(output, "index.html")),
   copyFile(path.join(lab, "replay", "watercolor.html"), path.join(output, "replay", "watercolor.html")),

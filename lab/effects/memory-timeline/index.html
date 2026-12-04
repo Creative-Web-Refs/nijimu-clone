@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回忆展柜 · Nijimu Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./timeline.css">
+  <script type="module" src="./timeline-generated.js"></script>
+</head>
+<body data-style="cartoon">
+  <header class="top">
+    <a class="brand" href="../../">nijimu <span>Lab</span></a>
+    <a href="../memory-materials/">照片显影实验</a>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>回忆展柜</h1>
+      <div class="styles" role="group" aria-label="展柜风格">
+        <button type="button" data-theme="cartoon" aria-pressed="true">卡通</button>
+        <button type="button" data-theme="cyber" aria-pressed="false">赛博朋克</button>
+      </div>
+    </div>
+    <section class="viewer" aria-label="照片容器展柜">
+      <div class="display" id="display">
+        <canvas id="gallery" aria-label="回忆容器的三维展柜" aria-hidden="true"></canvas>
+        <img id="fallback" hidden alt="">
+        <p id="fallback-note" role="status" hidden>当前浏览器使用照片预览。</p>
+        <div class="arrows">
+          <button type="button" id="previous" aria-label="上一段回忆">‹</button>
+          <button type="button" id="next" aria-label="下一段回忆">›</button>
+        </div>
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <div><p id="year"></p><h2 id="title"></h2></div>
+        <p id="container"></p>
+      </div>
+      <nav class="timeline" aria-label="回忆时间线">
+        <div class="timeline-heading"><span>时间线</span><small>示例年份</small></div>
+        <ol id="timeline"></ol>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
