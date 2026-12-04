@@ -134,5 +134,39 @@
       "/__lab/effects/memory-materials/photos/friends.webp": "c95f44d67fc76ff5095ff842c329d75488a1b1ee8ac11a203b08dda131fb82f7",
       "/__lab/effects/memory-materials/photos/shore.webp": "998d4c6a8e9ab516d893e5d01a9e5eb3ceeb431f65095708bc25dbfd6406326c"
     }
+  },
+  "memoryTimeline": {
+    "deployedCommit": "9e611b95fc63e3adaa57e8830bf43e9e6475b7fc",
+    "deploymentId": "b42dce8e-a10f-49e9-a22d-5c09bb074e3e",
+    "deploymentUrl": "https://b42dce8e.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-timeline/",
+    "modes": [
+      "cartoon",
+      "cyber"
+    ],
+    "photoCount": 5,
+    "viewports": [
+      1440,
+      768,
+      390
+    ],
+    "localBrowser": [
+      "两套 WebGL 展柜与五张照片",
+      "时间点、方向键、首页和末页",
+      "点选容器",
+      "模拟触屏滑动",
+      "风格切换保持选中回忆",
+      "禁用 WebGL 回退",
+      "减少动态效果与直链"
+    ],
+    "productionBrowser": "浏览器直连出现传输超时。使用 curl 获取生产响应后在 Chromium 复验三档视口、两套展柜、时间线和直链。",
+    "productionSha256": {
+      "/": "50c176eb8a96718988688843c25318176655eaaa5acbcce3458a640e7966d7c7",
+      "/memory": "01d7606b195fa400578ec959eb5e5f507322dc1f8aec9d4b0df96b6ae5c44641",
+      "/__lab/": "627503f1eea43ae7b432b7bf3ac1c410fda7cea899a0f8633e05aad723319925",
+      "/__lab/effects/memory-timeline/": "08207a3eb001574a351f82f3eb5f65596b8db5b8d03682da156437331cd0e764",
+      "/__lab/effects/memory-timeline/timeline.css": "3544ab86b6508426cf348d2a1afd8638ebdc7f1001280df4f1fd9a1c72e66046",
+      "/__lab/effects/memory-timeline/timeline-generated.js": "64a1f62cdc899e939bb7bfbfdef9f15986165807ce45251dd8dd40bbb1be9767"
+    }
   }
 }
