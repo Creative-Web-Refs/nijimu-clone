@@ -323,5 +323,22 @@
       "/__lab/effects/memory-timeline/art/snow.webp": "3d97a0d3d35b6cfcd088434cd86cb971b49cdaefae993433986c01cf5bcd2a24",
       "/__lab/effects/memory-timeline/art/shore.webp": "e117f5f0de717c5e7dcc9aeaae0a192190c8158e155b4b0a6ede14b2bfe31c45"
     }
+  },
+  "memoryTimelineCyberSignal": {
+    "deployedCommit": "54062e87210dcc4549d70b6a2d75b3ff02bd842a",
+    "deploymentId": "7c5c19b2-bf11-4fff-b0be-7d8787fdd8ab",
+    "deploymentUrl": "https://7c5c19b2.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-timeline/?style=cyber&memory=rain",
+    "checks": [
+      "桌面及模拟手机浏览器检查了入场解码、发光渲染通道、时间线再解码和连续切换",
+      "减少动态效果时直接呈现完整照片，并保留晶体光晕",
+      "本地回归三档视口的双风格入场、拖动及归位",
+      "生产资源与本地构建逐字节匹配。浏览器直连遇到传输中断，使用实际生产 HTTP 响应在 Chromium 复验"
+    ],
+    "productionSha256": {
+      "/__lab/effects/memory-timeline/": "08207a3eb001574a351f82f3eb5f65596b8db5b8d03682da156437331cd0e764",
+      "/__lab/effects/memory-timeline/timeline.css": "936d19e8c66f76d4c12bfa6733b51e0d0f071801e829e1cc93cc345b6a57e024",
+      "/__lab/effects/memory-timeline/timeline-generated.js": "d05af824936d27274ca6c32864c5028562e0443efdc060717d6a79c7efc482d5"
+    }
   }
 }
