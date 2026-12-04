@@ -14,6 +14,7 @@ const timeline = path.join(lab, "effects", "memory-timeline");
 const timelineOutput = path.join(output, "effects", "memory-timeline");
 await mkdir(timelineOutput, { recursive: true });
 await Promise.all([
+  cp(path.join(timeline, "art"), path.join(timelineOutput, "art"), { recursive: true }),
   ...["index.html", "timeline.css"].map(file => copyFile(path.join(timeline, file), path.join(timelineOutput, file))),
   build({
     entryPoints: [path.join(timeline, "timeline.js")],

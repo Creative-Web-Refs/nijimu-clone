@@ -28,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-首页为 `http://127.0.0.1:4173/`，回忆展柜为 `/memory`，独立水彩实验为 `/__lab/effects/watercolor/`。相机和麦克风需要浏览器授权。用 `npm run build:deploy` 生成 Cloudflare Pages 上传目录。
+首页为 `http://127.0.0.1:4173/`，复刻的回忆展柜为 `/memory`。Lab 的双风格展柜在 `/__lab/effects/memory-timeline/`，可横向拖动器物或点选年份。独立水彩实验在 `/__lab/effects/watercolor/`。相机和麦克风需要浏览器授权。用 `npm run build:deploy` 生成 Cloudflare Pages 上传目录。
 
 部署包的前端来自上游锁定提交。语音转录与回忆形态分析读取 `OPENAI_API_KEY`，文稿润色读取 `ANTHROPIC_API_KEY`。本地扫码分享图存在进程内，生产端以 Pages 的 `MEMORY_CARDS` KV 绑定提供一天有效的私有图卡链接。背景音乐和 3D 预览的环境光素材使用原文件在同源托管。当前生产环境未配置模型密钥。内置示例可以用于选片、塑形和保存。
 

@@ -1,13 +1,14 @@
 import { makeGallery } from "./scene.js";
 
 const memories = [
-  { id:"home", year:"2016", name:"午后空屋", toy:"奶油旋盖瓶", pod:"琥珀存储舱" },
-  { id:"friends", year:"2018", name:"散席之前", toy:"紫色盒盖瓶", pod:"蓝紫存储舱" },
-  { id:"rain", year:"2020", name:"车窗雨夜", toy:"莓粉圆肚瓶", pod:"洋红存储舱" },
-  { id:"snow", year:"2022", name:"原站雪线", toy:"薄荷高身瓶", pod:"荧绿存储舱" },
-  { id:"shore", year:"2025", name:"雾里堤岸", toy:"蜜黄色罐", pod:"金色存储舱" },
+  { id:"home", year:"2016", name:"午后空屋", toy:"琥珀瓷釉", pod:"琥珀光谱" },
+  { id:"friends", year:"2018", name:"散席之前", toy:"胭脂玻璃", pod:"紫罗兰光谱" },
+  { id:"rain", year:"2020", name:"车窗雨夜", toy:"雾蓝玻璃", pod:"青蓝光谱" },
+  { id:"snow", year:"2022", name:"原站雪线", toy:"青瓷晶体", pod:"冰蓝光谱" },
+  { id:"shore", year:"2025", name:"雾里堤岸", toy:"海盐玻璃", pod:"碧绿光谱" },
 ].map(memory=>({
   ...memory,
+  art: new URL("./art/"+memory.id+".webp",document.baseURI).href,
   image: new URL(memory.id==="snow" ? "../memory-materials/snow.jpg" :
     "../memory-materials/photos/"+memory.id+".webp",document.baseURI).href,
 }));
@@ -44,7 +45,7 @@ const moments = memories.map(({year,name},index)=>{
 
 let updateGallery;
 try {
-  updateGallery=makeGallery(canvas,memories,select,delta=>select(active+delta));
+  updateGallery=makeGallery(canvas,memories,select);
   display.dataset.renderer="webgl";
 } catch {
   canvas.hidden=true;
@@ -69,7 +70,7 @@ function update() {
   }
   if(updateGallery) updateGallery(style,active);
   else {
-    fallback.src=memory.image;
+    fallback.src=style==="cartoon"?memory.art:memory.image;
     fallback.alt=memory.name;
   }
 }
