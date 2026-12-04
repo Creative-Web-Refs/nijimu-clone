@@ -206,5 +206,21 @@
       "/__lab/effects/memory-timeline/art/snow.webp": "cca30a1fc88144d21ac7541436f15bd632f2c3b0680614cd058e7f6f16b5c199",
       "/__lab/effects/memory-timeline/art/shore.webp": "ed58c643374d13c85f2b0308305ba156fd69d5104981c4b3645eb62709360b16"
     }
+  },
+  "memoryTimelineEntrance": {
+    "deployedCommit": "a7f59e816c746358306fea30958d1577e3b6d254",
+    "deploymentId": "1254e777-e4e5-4424-a8c4-9f598868250c",
+    "deploymentUrl": "https://1254e777.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-timeline/",
+    "checks": [
+      "本地 Chromium 在 1440、768 和 390 像素宽度复验拖动、吸附与时间线",
+      "部署地址在 1440 和 390 像素宽度直连验证入场实际像素、旧场退场、新场显影、快速切换和入场时选择时间点",
+      "生产域名的 CDN 响应与构建产物逐字节匹配。浏览器直连有间歇传输失败，使用实际生产响应在 Chromium 复验入场流程及减少动态效果"
+    ],
+    "productionSha256": {
+      "/__lab/effects/memory-timeline/": "08207a3eb001574a351f82f3eb5f65596b8db5b8d03682da156437331cd0e764",
+      "/__lab/effects/memory-timeline/timeline.css": "de8c4b309de3fc8efacec6fb8d2b7a216c3c7aff9f91a608d5b82dde1a6f1aa2",
+      "/__lab/effects/memory-timeline/timeline-generated.js": "4f9871b062c4713ea29d5679b8420f5545e8e796c96d2c230fae3c472be07a21"
+    }
   }
 }
