@@ -12,7 +12,15 @@ function smooth(n){
 }
 const paperBase=new Color(.944,.849,.713), paperGlow=new Color(1.,.973,.874);
 const nightBase=new Color(.039,.070,.122), nightGlow=new Color(.10,.237,.30);
-const styleEntranceTime=style=>style==="cyber"?570:225;
+const styleEntranceTime=style=>style==="cyber"?740:225;
+
+function crystalDelay(index,focusIndex){
+  const offset=index-focusIndex;
+  if(offset===0) return 0;
+  // 两侧都有晶体时，左右各自接上上一颗的动作，避免对称地一起亮起。
+  const rightDelay=offset>0 && focusIndex>0 ? .085 : 0;
+  return .16+(Math.abs(offset)-1)*.15+rightDelay;
+}
 const screenVertex=`
   varying vec2 point;
   void main(){point=uv;gl_Position=vec4(position.xy,0.,1.);}
@@ -182,7 +190,7 @@ export function makeGallery(canvas, entries, onSelect) {
       if(first){
         ambient=Number(style==="cyber");
         showStyle(style);
-        moveInDepth(1,800,performance.now()+360);
+        moveInDepth(1,style==="cyber"?980:800,performance.now()+360);
         // 先给当前版的图像下载留出带宽，另一组可在用户切换前准备好。
         const other=style==="cyber"?"cartoon":"cyber";
         window.setTimeout(()=>{sets[other]??=createSet(other);},650);
@@ -266,7 +274,8 @@ export function makeGallery(canvas, entries, onSelect) {
     for(const [i,object] of group.entries()){
       const d=i-cursor;
       const distance=Math.abs(d);
-      const stagger=Math.abs(i-entranceIndex)*.035;
+      const focal=i===entranceIndex;
+      const stagger=cyber?crystalDelay(i,entranceIndex):Math.abs(i-entranceIndex)*.035;
       const reveal=clamp((opening-stagger)/(1-stagger),0,1);
       const retreat=(1-reveal)**2;
       object.visible=reveal>0;
@@ -280,8 +289,9 @@ export function makeGallery(canvas, entries, onSelect) {
       const material=object.userData.uniforms;
       material.haze.value=depth+(1-depth)*retreat*.52;
       material.clock.value=reduce.matches?0:time/1000;
-      material.presence.value=smooth(reveal*(cyber ? 1.6 : 1.45));
-      const development=smooth((reveal-.24)/.76);
+      material.presence.value=smooth(reveal*(cyber && focal ? 2.05 : 1.45));
+      const imageStart=cyber ? (focal ? .17 : .34) : .24;
+      const development=smooth((reveal-imageStart)/(1-imageStart));
       material.development.value=decoding?.index===i?Math.min(development,focusDevelopment):development;
       const loadedAt=object.userData.loadedAt;
       material.photoReady.value=loadedAt===undefined?0:reduce.matches?1:smooth((time-loadedAt)/135);
