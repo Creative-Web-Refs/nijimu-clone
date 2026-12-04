@@ -230,7 +230,8 @@ export function makeGallery(canvas, entries, onSelect) {
       const reveal=clamp((opening-stagger)/(1-stagger),0,1);
       const retreat=(1-reveal)**2;
       object.visible=reveal>0;
-      object.position.set(d*2.57+Math.sin(d*.73)*.14+Math.sign(i-entranceIndex)*.46*retreat,
+      const spacing=cyber ? 2.57 : 2.93;
+      object.position.set(d*spacing+Math.sin(d*.73)*.14+Math.sign(i-entranceIndex)*.46*retreat,
         .05-Math.sin(d*.72)*.29+Math.min(distance,3)*.085+(cyber ? .16 : -.82)*retreat,
         -distance*1.18-distance*distance*.16-(cyber ? 3.8 : 2.9)*retreat);
       object.scale.setScalar(1+(cyber ? .075 : .19)*Math.exp(-distance*distance*1.8));
@@ -244,8 +245,11 @@ export function makeGallery(canvas, entries, onSelect) {
       const loadedAt=object.userData.loadedAt;
       material.photoReady.value=loadedAt===undefined?0:reduce.matches?1:smooth((time-loadedAt)/135);
       const order=50-Math.round(distance*10);
-      object.userData.back.renderOrder=order;
-      object.renderOrder=order+.5;
+      const layers=object.userData.layers;
+      if(object.isGroup) object.renderOrder=order;
+      for(const [layerIndex,layer] of layers.entries()){
+        layer.renderOrder=order+layerIndex*.5/(layers.length-1);
+      }
     }
     display.dataset.position=cursor.toFixed(3);
     renderer.setRenderTarget(target);
@@ -260,7 +264,8 @@ export function makeGallery(canvas, entries, onSelect) {
     const bounds=canvas.getBoundingClientRect();
     pointer.set((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2);
     ray.setFromCamera(pointer,view);
-    return ray.intersectObjects(group,false).find(({object})=>object.visible)?.object.userData.index;
+    const match=ray.intersectObjects(group.filter(object=>object.visible),true)[0]?.object;
+    return match?.userData.index??match?.parent?.userData.index;
   }
   const rubber=n=>n<0?n*.29:n>entries.length-1?(entries.length-1)+(n-entries.length+1)*.29:n;
   canvas.addEventListener("pointerdown",event=>{
