@@ -273,5 +273,55 @@
       "/__lab/effects/memory-timeline/art/snow.webp": "3d97a0d3d35b6cfcd088434cd86cb971b49cdaefae993433986c01cf5bcd2a24",
       "/__lab/effects/memory-timeline/art/shore.webp": "e117f5f0de717c5e7dcc9aeaae0a192190c8158e155b4b0a6ede14b2bfe31c45"
     }
+  },
+  "memoryTimelineRendering": {
+    "deployedCommit": "65670fc1b63195853d236991eabf99d0a4b601d3",
+    "deploymentId": "97b4c289-b699-4cc8-956a-3949121ef5e3",
+    "deploymentUrl": "https://97b4c289.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-timeline/?style=cartoon&memory=rain",
+    "browserBuffers": [
+      {
+        "viewportWidth": 1440,
+        "devicePixelRatio": 2,
+        "before": [
+          2048,
+          818
+        ],
+        "after": [
+          2560,
+          1023
+        ],
+        "samples": 4
+      },
+      {
+        "viewportWidth": 390,
+        "devicePixelRatio": 3,
+        "before": [
+          572,
+          688
+        ],
+        "after": [
+          895,
+          1076
+        ],
+        "samples": 4
+      }
+    ],
+    "checks": [
+      "生产浏览器确认离屏缓冲按实际尺寸启用四重采样，双向风格切换保留选中的回忆",
+      "同场景放大对照伞内沿、背包扣和救生圈的边缘与纹理",
+      "本地三档视口回归入场、拖动、道具点选、快速切换和减少动态效果",
+      "生产 HTML、CSS、脚本和图集与本地构建逐字节匹配"
+    ],
+    "productionSha256": {
+      "/__lab/effects/memory-timeline/": "08207a3eb001574a351f82f3eb5f65596b8db5b8d03682da156437331cd0e764",
+      "/__lab/effects/memory-timeline/timeline.css": "936d19e8c66f76d4c12bfa6733b51e0d0f071801e829e1cc93cc345b6a57e024",
+      "/__lab/effects/memory-timeline/timeline-generated.js": "8e27c633848d801349451d0d8e5738381ac0592729d9ff772a0095dd727a827d",
+      "/__lab/effects/memory-timeline/art/home.webp": "fd5aeb80aa26f95721ad70dbbd5cde051842dd3a5e977ecfbbe8518c620a2ae8",
+      "/__lab/effects/memory-timeline/art/friends.webp": "a0e8ef68048dee47dae7043d3ef0f69365e01b869329b42b9c5c567a6be8d1e1",
+      "/__lab/effects/memory-timeline/art/rain.webp": "4bdac902382aa84cd9e2ab9d9d0c60c828822fa74a83f8be5827160874f202d8",
+      "/__lab/effects/memory-timeline/art/snow.webp": "3d97a0d3d35b6cfcd088434cd86cb971b49cdaefae993433986c01cf5bcd2a24",
+      "/__lab/effects/memory-timeline/art/shore.webp": "e117f5f0de717c5e7dcc9aeaae0a192190c8158e155b4b0a6ede14b2bfe31c45"
+    }
   }
 }
