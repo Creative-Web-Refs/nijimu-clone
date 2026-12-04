@@ -2,6 +2,9 @@ import {
   BackSide, CatmullRomCurve3, ExtrudeGeometry, FrontSide, Group, Mesh, Path, ShaderMaterial,
   Shape, ShapeGeometry, TorusGeometry, TubeGeometry, Vector3, Vector4,
 } from "three";
+import { mergeVertices, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+
+const contourSegments=48;
 
 const vertex = `
   uniform float outline;
@@ -18,17 +21,26 @@ const finish = `
   uniform float outline;
   uniform float presence;
   uniform float haze;
+  uniform bool buoy;
+  varying vec2 point;
   varying vec3 normalV;
   void main(){
     vec3 ink=vec3(.19,.135,.24);
     vec3 n=normalize(normalV);
     float light=dot(n,normalize(vec3(-.48,.72,.85)));
-    vec3 shade=mix(pigment,ink,.27);
-    vec3 warm=mix(pigment,vec3(1.,.96,.80),.38);
-    vec3 color=mix(shade,pigment,smoothstep(.16,.28,light));
+    vec3 paint=pigment;
+    if(buoy){
+      float stripe=cos(4.*atan(point.y,point.x));
+      float edge=fwidth(stripe)*.7;
+      paint=mix(paint,vec3(.922,.474,.365),smoothstep(-edge,edge,stripe));
+    }
+    vec3 shade=mix(paint,ink,.24);
+    vec3 warm=mix(paint,vec3(1.,.96,.80),.34);
+    vec3 color=mix(shade,paint,smoothstep(.14,.30,light));
     color=mix(color,warm,smoothstep(.78,.89,light));
     color=mix(color,ink,step(.001,outline));
-    gl_FragColor=vec4(color,presence*(1.-haze*.24));
+    color=mix(color,vec3(.95,.87,.74),haze*.19);
+    gl_FragColor=vec4(color,presence);
   }
 `;
 const projection = `
@@ -46,9 +58,10 @@ const projection = `
     float edge=xy.y+.5+.021*sin(point.x*7.);
     float level=mix(-.06,1.07,development);
     float revealed=1.-smoothstep(level-.035,level+.024,edge);
-    vec3 art=pow(max(texture2D(photo,uv,-.22+haze*1.45).rgb,0.),vec3(.52));
+    vec3 art=pow(max(texture2D(photo,uv).rgb,0.),vec3(.52));
     vec3 color=mix(pigment,art,revealed*photoReady);
-    gl_FragColor=vec4(color,presence*(1.-haze*.24));
+    color=mix(color,vec3(.95,.87,.74),haze*.21);
+    gl_FragColor=vec4(color,presence);
   }
 `;
 
@@ -83,10 +96,10 @@ function box(x,y,w,h,r){
 
 function toolsFor(group, uniforms){
   const layers=[];
-  function add(geometry, hex, z, outline=0, art){
+  function add(geometry, hex, z, {outline=0, art, buoy=false}={}){
     const material=new ShaderMaterial({
       uniforms:{
-        ...uniforms, outline:{value:outline}, pigment:{value:color(hex)},
+        ...uniforms, outline:{value:outline}, pigment:{value:color(hex)}, buoy:{value:buoy},
         ...(art&&{crop:{value:new Vector4(...art)}}),
       },
       vertexShader:vertex, fragmentShader:art?projection:finish, transparent:true,
@@ -100,21 +113,29 @@ function toolsFor(group, uniforms){
   }
   function solid(shape, hex, z=0, depth=.10, bevel=.032, outline=.022){
     const geometry=new ExtrudeGeometry(shape,{
-      depth, curveSegments:18, bevelEnabled:bevel>0,
-      bevelThickness:bevel, bevelSize:bevel, bevelSegments:2,
+      depth, curveSegments:contourSegments, bevelEnabled:bevel>0,
+      bevelThickness:bevel, bevelSize:bevel, bevelSegments:4,
     });
-    if(outline) add(geometry,hex,z,outline);
-    return add(geometry,hex,z);
+    if(outline){
+      // 描边顶点共用同一条法线，外扩后连接处仍然闭合。
+      const hull=geometry.clone();
+      hull.deleteAttribute("normal");
+      hull.deleteAttribute("uv");
+      const welded=mergeVertices(hull,1e-5);
+      welded.computeVertexNormals();
+      add(welded,hex,z,{outline});
+    }
+    return add(bevel?toCreasedNormals(geometry):geometry,hex,z);
   }
   function window(shape,z,mat,art){
     // 釉边和影像共用一条路径，开口会跟着整个器物转动。
-    solid(shape,mat,z-.06,.038,.023,.014);
-    return add(new ShapeGeometry(shape,24),mat,z+.003,0,art);
+    solid(shape,mat,z-.028,.018,.018,0);
+    return add(new ShapeGeometry(shape,contourSegments),mat,z+.012,{art});
   }
   function tube(points,r,hex,z,outline=.016){
     const path=new CatmullRomCurve3(points.map(([x,y])=>new Vector3(x,y,0)));
-    const geometry=new TubeGeometry(path,28,r,8,false);
-    if(outline) add(geometry,hex,z,outline);
+    const geometry=new TubeGeometry(path,64,r,16,false);
+    if(outline) add(geometry,hex,z,{outline});
     return add(geometry,hex,z);
   }
   return {add, solid, window, tube, layers};
@@ -148,7 +169,7 @@ function basket({solid,window,tube}){
   for(const x of [-.76,-.51,-.25,0,.25,.51,.76]){
     tube([[x*1.05,-.72],[x,-.86],[x*.97,-.88]],.021,0xf2bf84,.226,0);
   }
-  solid(form([.73,.46],[1.07,.46],[1.06,.13],[.94,.20],[.88,.10]),0xf5a3a5,.27,.055,.016,.010);
+  solid(form([.73,.46],[1.07,.46],[1.06,.13],[.94,.20],[.88,.10]),0xf5a3a5,.27,.055,.016,0);
 }
 
 function umbrella({solid,window,tube}){
@@ -178,9 +199,9 @@ function backpack({solid,window,tube}){
   solid(box(-1.09,-.70,.30,.66,.10),0x7b83bc,-.24,.31,.026);
   solid(box(.78,-.68,.30,.66,.10),0x7b83bc,-.24,.31,.026);
   window(box(-.75,-.75,1.50,1.32,.29),.331,0x895945,[.72,.67,.51,.55]);
-  solid(box(-.98,.55,1.96,.41,.20),0xe7ab63,-.18,.51,.041);
+  solid(box(-.98,.55,1.96,.41,.20),0xe7ab63,-.18,.51,.041,0);
   for(const x of [-.64,.49]){
-    solid(box(x,.35,.16,.55,.07),0xb37a50,.36,.036,.015,.008);
+    solid(box(x,.35,.16,.55,.07),0xb37a50,.36,.036,.015,0);
     solid(box(x-.022,.405,.204,.177,.045),0xf4d691,.402,.023,.010,.007);
     solid(box(x+.036,.441,.088,.093,.022),0x6f5970,.427,.011,0,0);
   }
@@ -189,14 +210,9 @@ function backpack({solid,window,tube}){
 
 function lifebuoy({add,solid,window,tube}){
   solid(oval(0,0,.94,.90),0x69b7a6,-.26,.38,.034);
-  const rim=new TorusGeometry(.89,.178,12,64);
-  add(rim,0xffdfad,.16,.023).scale.y=.96;
-  for(let i=0;i<8;i++){
-    const segment=new TorusGeometry(.89,.178,12,14,Math.PI/4);
-    // 交替色块和外圈的缆绳让剪影一眼可辨。
-    segment.rotateZ((i-.5)*Math.PI/4);
-    add(segment,i%2===0?0xeb795d:0xffefc9,.16).scale.y=.96;
-  }
+  const rim=new TorusGeometry(.89,.178,28,128);
+  add(rim,0xffefc9,.16,{outline:.023}).scale.y=.96;
+  add(rim,0xffefc9,.16,{buoy:true}).scale.y=.96;
   window(oval(0,0,.731,.70),.227,0x6db9ac,[.72,.72,.50,.53]);
   for(const sign of [-1,1]){
     tube([[sign*.76,.73],[sign*1.00,.61],[sign*1.16,.37],

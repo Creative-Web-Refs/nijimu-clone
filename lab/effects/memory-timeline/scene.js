@@ -26,6 +26,7 @@ const screenFragment=`
   uniform float nearPlane;
   uniform float farPlane;
   uniform float dark;
+  uniform bool depthOfField;
 
   float depth(float raw){
     return nearPlane*farPlane/(farPlane-raw*(farPlane-nearPlane));
@@ -33,13 +34,10 @@ const screenFragment=`
   float coc(float raw){
     return raw>.99999?0.:smoothstep(.53,3.0,abs(depth(raw)-focus));
   }
-  vec4 sampleLayer(vec2 uv){
-    return texture2D(objects,uv);
-  }
-  void main(){
+  vec4 defocus(vec4 sharp){
     float own=coc(texture2D(distanceMap,point).r);
     vec2 pixel=1./resolution;
-    float spread=mix(mix(1.25,9.5,own),mix(2.3,13.5,own),dark);
+    float spread=mix(2.3,13.5,own);
     vec4 bleed=vec4(0.);
     float W=0.;
     for(int i=0;i<18;i++){
@@ -48,38 +46,37 @@ const screenFragment=`
       vec2 d=vec2(cos(phi),sin(phi))*sqrt((fi+.5)/18.);
       vec2 at=point+d*pixel*spread;
       float w=.35+.65*coc(texture2D(distanceMap,at).r);
-      bleed+=sampleLayer(at)*w;
+      bleed+=texture2D(objects,at)*w;
       W+=w;
     }
-    vec4 sharp=sampleLayer(point);
-    float softness=mix(.44*own+.065,.80*own+.18,dark);
-    vec4 layer=mix(sharp,bleed/W,softness);
+    return mix(sharp,bleed/W,.80*own+.18);
+  }
+  void main(){
+    vec4 layer=texture2D(objects,point);
+    if(depthOfField) layer=defocus(layer);
     float pool=exp(-5.3*pow(length((point-vec2(.51,.51))*vec2(1.,1.24)),2.));
     float fade=pow(length((point-.5)*vec2(1.,1.15)),1.60);
     vec3 space=mix(base,glow,pool*.75);
     space-=dark*.05*fade;
     float grain=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)-.5;
     vec3 picture=space*(1.-layer.a)+layer.rgb;
-    gl_FragColor=vec4(picture+grain*mix(.016,.019,dark),1.);
+    gl_FragColor=vec4(picture+grain*mix(.003,.019,dark),1.);
   }
 `;
 
 export function makeGallery(canvas, entries, onSelect) {
   const display=canvas.parentElement;
-  const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+  const renderer=new WebGLRenderer({canvas,alpha:true,powerPreference:"low-power"});
   renderer.setClearColor(0x000000,0);
   const scene=new Scene();
   const view=new PerspectiveCamera(31,1,.1,50);
   view.position.set(0,.13,8.7);
   view.lookAt(0,.08,0);
 
-  const target=new WebGLRenderTarget(1,1,{
-    minFilter:LinearFilter,magFilter:LinearFilter,depthTexture:new DepthTexture(1,1),
-  });
+  let target;
   const composite=new ShaderMaterial({
     uniforms:{
-      objects:{ value:target.texture },distanceMap:{ value:target.depthTexture },
+      objects:{ value:null },distanceMap:{ value:null },depthOfField:{ value:false },
       resolution:{ value:new Vector2(1,1) },
       focus:{ value:8.55 }, nearPlane:{ value:view.near }, farPlane:{ value:view.far }, dark:{ value:0 },
       base:{ value:new Color() }, glow:{ value:new Color() },
@@ -107,6 +104,7 @@ export function makeGallery(canvas, entries, onSelect) {
         invalidate();
       });
       texture.colorSpace=SRGBColorSpace;
+      if(style==="cartoon") texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       const object=vessel(index,style,texture);
       return object;
     });
@@ -121,9 +119,14 @@ export function makeGallery(canvas, entries, onSelect) {
     view.updateProjectionMatrix();
     uniforms.focus.value=view.position.z-.49;
     pixelsPerItem=2.5*height/(2*Math.tan(view.fov*Math.PI/360)*view.position.z);
+    // 留出高分屏的原生像素。多重采样只用于卡通的几何边缘。
+    const ratio=theme==="cartoon"
+      ? Math.min(devicePixelRatio,2.5,Math.sqrt(4200000/Math.max(width*height,1)))
+      : Math.min(devicePixelRatio,1.6);
+    if(renderer.getPixelRatio()!==ratio) renderer.setPixelRatio(ratio);
     renderer.setSize(width,height,false);
     renderer.getDrawingBufferSize(uniforms.resolution.value);
-    target.setSize(uniforms.resolution.value.x,uniforms.resolution.value.y);
+    target?.setSize(uniforms.resolution.value.x,uniforms.resolution.value.y);
     invalidate();
   }
   new ResizeObserver(resize).observe(display);
@@ -131,6 +134,18 @@ export function makeGallery(canvas, entries, onSelect) {
 
   function showStyle(style){
     theme=style;
+    const cartoon=style==="cartoon";
+    target?.dispose();
+    target=new WebGLRenderTarget(1,1,{
+      minFilter:LinearFilter,magFilter:LinearFilter,
+      samples:cartoon?4:0,
+      depthTexture:cartoon?null:new DepthTexture(1,1),
+      resolveDepthBuffer:!cartoon,
+    });
+    uniforms.objects.value=target.texture;
+    uniforms.distanceMap.value=target.depthTexture;
+    uniforms.depthOfField.value=!cartoon;
+    resize();
     for(const object of group) scene.remove(object);
     group=sets[style]??(sets[style]=createSet(style));
     for(const object of group) scene.add(object);
