@@ -340,5 +340,28 @@
       "/__lab/effects/memory-timeline/timeline.css": "936d19e8c66f76d4c12bfa6733b51e0d0f071801e829e1cc93cc345b6a57e024",
       "/__lab/effects/memory-timeline/timeline-generated.js": "d05af824936d27274ca6c32864c5028562e0443efdc060717d6a79c7efc482d5"
     }
+  },
+  "memoryTimelineCyberCadence": {
+    "deployedCommit": "230b44612be86ce64140a2c4bc19d66345ae03b0",
+    "deploymentId": "2cf4af97-9082-465f-8562-31b7c5a4eba3",
+    "deploymentUrl": "https://2cf4af97.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-timeline/?style=cyber&memory=rain",
+    "checks": [
+      "1440 像素视口直连生产版，车窗雨夜和午后空屋各自率先入场、先行解码",
+      "390 像素视口直连验证可见的三颗晶体按主次顺序亮起",
+      "减少动态效果时晶体与完整照片直接呈现",
+      "本地回归赛博矩阵、辉光、连跳和卡通与赛博换景"
+    ],
+    "rainDesktopRenderProgressAtVisibleThreshold": [
+      0.127,
+      0.339,
+      0.381,
+      0.432,
+      0.508
+    ],
+    "productionSha256": {
+      "/__lab/effects/memory-timeline/": "08207a3eb001574a351f82f3eb5f65596b8db5b8d03682da156437331cd0e764",
+      "/__lab/effects/memory-timeline/timeline-generated.js": "b283537e5dc20bb6019229d4159136c3da77a31aba7d1f36add14d2bb83dc094"
+    }
   }
 }
