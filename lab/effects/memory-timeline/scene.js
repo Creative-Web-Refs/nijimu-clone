@@ -5,6 +5,12 @@ import {
 import { vessel } from "./vessel.js";
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function smooth(n){
+  const t=clamp(n,0,1);
+  return t*t*(3-2*t);
+}
+const paperBase=new Color(.852,.831,.812), paperGlow=new Color(.984,.972,.945);
+const nightBase=new Color(.039,.070,.122), nightGlow=new Color(.10,.237,.30);
 const screenVertex=`
   varying vec2 point;
   void main(){point=uv;gl_Position=vec4(position.xy,0.,1.);}
@@ -83,7 +89,8 @@ export function makeGallery(canvas, entries, onSelect) {
   const screenCam=new OrthographicCamera(-1,1,1,-1,0,1);
   const uniforms=composite.uniforms;
 
-  let cursor=0, goal=0, velocity=0, drag, last=0, renderUntil=0, theme, group=[], wheelAt=0, wheelSpeed=0;
+  let cursor=0, goal=0, velocity=0, drag, last=0, renderUntil=0, wheelAt=0, wheelSpeed=0;
+  let theme, requestedTheme, group=[], entrance, opening=0, entranceIndex=0, ambient=0;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const invalidate=()=>{ renderUntil=performance.now()+1050; };
   const loader=new TextureLoader();
@@ -93,12 +100,14 @@ export function makeGallery(canvas, entries, onSelect) {
     loaded[style]=0;
     return entries.map((entry,index)=>{
       const texture=loader.load(style==="cartoon"?entry.art:entry.image,()=>{
+        object.userData.loadedAt=performance.now();
         loaded[style]++;
         if(theme===style) display.dataset.textures=String(loaded[style]);
         invalidate();
       });
       texture.colorSpace=SRGBColorSpace;
-      return vessel(index,style,texture);
+      const object=vessel(index,style,texture);
+      return object;
     });
   }
 
@@ -119,20 +128,71 @@ export function makeGallery(canvas, entries, onSelect) {
   new ResizeObserver(resize).observe(display);
   resize();
 
+  function showStyle(style){
+    theme=style;
+    for(const object of group) scene.remove(object);
+    group=sets[style]??(sets[style]=createSet(style));
+    for(const object of group) scene.add(object);
+    display.dataset.sceneStyle=style;
+    display.dataset.textures=String(loaded[style]);
+    entranceIndex=goal;
+  }
+
+  function moveInDepth(to,duration,waitUntil=0){
+    entrance={from:opening,to,duration:Math.max(1,duration*Math.abs(to-opening)),waitUntil,elapsed:0};
+  }
+
   function update(style,index){
-    if(!theme || reduce.matches) cursor=index;
+    const first=!theme;
+    if(first || reduce.matches) cursor=index;
     goal=index;
-    if(theme!==style){
-      theme=style;
-      for(const object of group) scene.remove(object);
-      group=sets[theme]??(sets[theme]=createSet(theme));
-      for(const object of group) scene.add(object);
-      display.dataset.textures=String(loaded[theme]);
-      uniforms.dark.value=theme==="cyber"?1:0;
-      uniforms.base.value.setRGB(...(theme==="cyber"?[.039,.070,.122]:[.852,.831,.812]));
-      uniforms.glow.value.setRGB(...(theme==="cyber"?[.10,.237,.30]:[.984,.972,.945]));
+    if(requestedTheme!==style){
+      requestedTheme=style;
+      if(first){
+        ambient=Number(style==="cyber");
+        showStyle(style);
+        moveInDepth(1,800,performance.now()+360);
+        // 先给当前版的图像下载留出带宽，另一组可在用户切换前准备好。
+        const other=style==="cyber"?"cartoon":"cyber";
+        window.setTimeout(()=>{sets[other]??=createSet(other);},650);
+      }else if(opening===0 && theme!==style){
+        showStyle(style);
+        moveInDepth(1,225);
+      }else{
+        if(theme!==style) sets[style]??=createSet(style);
+        moveInDepth(theme===style?1:0,theme===style?225:105);
+      }
     }
     invalidate();
+  }
+
+  function advanceEntrance(time,dt){
+    const destination=Number(requestedTheme==="cyber");
+    if(reduce.matches){
+      if(theme!==requestedTheme) showStyle(requestedTheme);
+      opening=1;
+      ambient=destination;
+      entrance=undefined;
+    }else{
+      ambient+=(destination-ambient)*(1-Math.exp(-dt*16));
+      if(Math.abs(destination-ambient)<.002) ambient=destination;
+      if(entrance && (time>=entrance.waitUntil || group[goal]?.userData.loadedAt!==undefined)){
+        // 编译着色器或者从后台回来时，限制单帧跨度，保留入场中的位移。
+        entrance.elapsed+=dt*1000;
+        const progress=clamp(entrance.elapsed/entrance.duration,0,1);
+        opening=entrance.from+(entrance.to-entrance.from)*progress;
+        if(progress===1){
+          if(entrance.to===0){
+            showStyle(requestedTheme);
+            moveInDepth(1,225);
+          }else entrance=undefined;
+        }
+      }
+    }
+    display.dataset.entrance=opening.toFixed(3);
+    uniforms.dark.value=ambient;
+    uniforms.base.value.lerpColors(paperBase,nightBase,ambient);
+    uniforms.glow.value.lerpColors(paperGlow,nightGlow,ambient);
   }
 
   function settle(index,carry=0) {
@@ -146,7 +206,8 @@ export function makeGallery(canvas, entries, onSelect) {
   function render(time){
     const dt=clamp((time-last)/1000,0,.033);
     last=time;
-    if(document.hidden || time>renderUntil) return;
+    if(!theme || document.hidden || (time>renderUntil && !entrance)) return;
+    advanceEntrance(time,dt);
     if(wheelAt && time-wheelAt>100){
       wheelAt=0;
       settle(Math.round(cursor+wheelSpeed*.15),wheelSpeed);
@@ -159,17 +220,27 @@ export function makeGallery(canvas, entries, onSelect) {
         if(Math.abs(goal-cursor)<.0008 && Math.abs(velocity)<.01){cursor=goal;velocity=0;}
       }
     }
+    const cyber=theme==="cyber";
     for(const [i,object] of group.entries()){
       const d=i-cursor;
       const distance=Math.abs(d);
-      object.position.set(d*2.57+Math.sin(d*.73)*.14,
-        .05-Math.sin(d*.72)*.29+Math.min(distance,3)*.085,
-        -distance*1.18-distance*distance*.16);
+      const stagger=Math.abs(i-entranceIndex)*.035;
+      const reveal=clamp((opening-stagger)/(1-stagger),0,1);
+      const retreat=(1-reveal)**2;
+      object.visible=reveal>0;
+      object.position.set(d*2.57+Math.sin(d*.73)*.14+Math.sign(i-entranceIndex)*.46*retreat,
+        .05-Math.sin(d*.72)*.29+Math.min(distance,3)*.085+(cyber ? .16 : -.82)*retreat,
+        -distance*1.18-distance*distance*.16-(cyber ? 3.8 : 2.9)*retreat);
       object.scale.setScalar(1+.075*Math.exp(-distance*distance*1.8));
-      object.rotation.set(d*.052,-Math.tanh(d*.65)*.48,Math.tanh(d*.64)*.115);
+      object.rotation.set(d*.052-(cyber ? .20 : .31)*retreat,-Math.tanh(d*.65)*.48+.28*retreat,Math.tanh(d*.64)*.115);
       const depth=clamp(distance*.33,0,.82);
-      object.userData.uniforms.haze.value=depth;
-      object.userData.uniforms.clock.value=reduce.matches?0:time/1000;
+      const material=object.userData.uniforms;
+      material.haze.value=depth+(1-depth)*retreat*.52;
+      material.clock.value=reduce.matches?0:time/1000;
+      material.presence.value=smooth(reveal*(cyber ? 1.6 : 1.45));
+      material.development.value=smooth((reveal-.24)/.76);
+      const loadedAt=object.userData.loadedAt;
+      material.photoReady.value=loadedAt===undefined?0:reduce.matches?1:smooth((time-loadedAt)/135);
       const order=50-Math.round(distance*10);
       object.userData.back.renderOrder=order;
       object.renderOrder=order+.5;
@@ -187,7 +258,7 @@ export function makeGallery(canvas, entries, onSelect) {
     const bounds=canvas.getBoundingClientRect();
     pointer.set((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2);
     ray.setFromCamera(pointer,view);
-    return ray.intersectObjects(group,false)[0]?.object.userData.index;
+    return ray.intersectObjects(group,false).find(({object})=>object.visible)?.object.userData.index;
   }
   const rubber=n=>n<0?n*.29:n>entries.length-1?(entries.length-1)+(n-entries.length+1)*.29:n;
   canvas.addEventListener("pointerdown",event=>{

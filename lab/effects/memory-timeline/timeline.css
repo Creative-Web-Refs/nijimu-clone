@@ -63,6 +63,7 @@ h1 { margin: 0; font: 650 clamp(34px, 4.5vw, 57px)/1 var(--display-font); letter
   .heading { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  body { transition: background-color 260ms ease, color 260ms ease; }
   button { transition: scale 150ms cubic-bezier(.2, 0, 0, 1); }
   button:active:not(:disabled) { scale: .96; }
 }

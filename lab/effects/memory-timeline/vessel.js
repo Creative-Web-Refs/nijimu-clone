@@ -34,6 +34,9 @@ const fragment = `
   uniform float haze;
   uniform float clock;
   uniform float lipHeight;
+  uniform float presence;
+  uniform float development;
+  uniform float photoReady;
   varying vec3 local;
   varying vec3 normalV;
   varying vec3 eye;
@@ -55,7 +58,7 @@ const fragment = `
     vec3 paper=mix(vec3(.93,.90,.84),vec3(.052,.089,.146),cyber);
     vec3 dye=mix(paper,tint,(.09+.43*foot+.17*rim));
     if(rear>.5){
-      gl_FragColor=vec4(dye+glint*.06, (.09+.28*rim+.25*foot+.28*lip)*(1.-haze*.52));
+      gl_FragColor=vec4(dye+glint*.06, (.09+.28*rim+.25*foot+.28*lip)*(1.-haze*.52)*presence);
       return;
     }
 
@@ -80,16 +83,24 @@ const fragment = `
     negative=mix(negative,image,.14);
     float scan=.94+.06*sin(local.y*320.+clock*3.);
     vec3 scene=mix(illustration,negative*scan,cyber);
-    float filled=mask*(.94-.42*haze);
+    // 显影沿着器壁向上。纸彩有晕开的边缘，蓝光像一道窄的扫描线。
+    float boundary=mix(-.24,1.24,development);
+    float wetEdge=uv.y+.04*sin(local.x*8.+local.y*3.)+.045*(tooth-.5);
+    float scanEdge=uv.y+local.x*.09;
+    float bloom=1.-smoothstep(boundary-.17,boundary+.17,wetEdge);
+    float sweep=1.-smoothstep(boundary-.035,boundary+.035,scanEdge);
+    float revealed=mix(bloom,sweep,cyber);
+    float filled=mask*(.94-.42*haze)*revealed*photoReady;
     vec3 patina=dye+(.012+(1.-cyber)*.043)*(tooth-.5);
     vec3 color=mix(patina,scene,filled);
     color+=mix(vec3(.35,.32,.28),tint*.52,cyber)*(gloss*.28+glint*.33+rim*.17)*(1.-haze);
     float etched=pow(.5+.5*cos(local.y*34.+local.x*4.),17.)*rim*rim*(.2+.8*foot);
     color+=cyber*tint*(.23*rim+.14*etched);
+    color+=cyber*tint*.25*mask*photoReady*exp(-abs(scanEdge-boundary)*85.);
     color=mix(color,mix(tint*.6+paper*.35,tint*.55,cyber),lip*.63);
     float alpha=max(filled,.16+rim*.32+foot*.27+glint*.23+gloss*.13+lip*.36);
     alpha*=1.-haze*.47;
-    gl_FragColor=vec4(color,alpha);
+    gl_FragColor=vec4(color,alpha*presence);
   }
 `;
 
@@ -138,6 +149,9 @@ export function vessel(index, theme, texture) {
     haze:{ value:0 },
     clock:{ value:0 },
     lipHeight:{ value:profile.at(-1)[1]-.015 },
+    presence:{ value:1 },
+    development:{ value:1 },
+    photoReady:{ value:0 },
   };
   const geometry=shape(index,cyber,profile);
   const layer=(side,rear)=>new ShaderMaterial({
