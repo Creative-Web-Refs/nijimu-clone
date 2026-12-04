@@ -2,6 +2,7 @@ import {
   Color, DepthTexture, LinearFilter, Mesh, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Raycaster,
   Scene, ShaderMaterial, SRGBColorSpace, TextureLoader, Vector2, WebGLRenderer, WebGLRenderTarget,
 } from "three";
+import { makeCyberGlow } from "./cyber-glow.js";
 import { vessel } from "./vessel.js";
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -11,6 +12,7 @@ function smooth(n){
 }
 const paperBase=new Color(.944,.849,.713), paperGlow=new Color(1.,.973,.874);
 const nightBase=new Color(.039,.070,.122), nightGlow=new Color(.10,.237,.30);
+const styleEntranceTime=style=>style==="cyber"?570:225;
 const screenVertex=`
   varying vec2 point;
   void main(){point=uv;gl_Position=vec4(position.xy,0.,1.);}
@@ -19,6 +21,7 @@ const screenFragment=`
   varying vec2 point;
   uniform sampler2D objects;
   uniform sampler2D distanceMap;
+  uniform sampler2D glowMap;
   uniform vec2 resolution;
   uniform vec3 base;
   uniform vec3 glow;
@@ -60,6 +63,7 @@ const screenFragment=`
     space-=dark*.05*fade;
     float grain=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)-.5;
     vec3 picture=space*(1.-layer.a)+layer.rgb;
+    if(depthOfField) picture+=texture2D(glowMap,point).rgb*1.08;
     gl_FragColor=vec4(picture+grain*mix(.003,.019,dark),1.);
   }
 `;
@@ -73,10 +77,11 @@ export function makeGallery(canvas, entries, onSelect) {
   view.position.set(0,.13,8.7);
   view.lookAt(0,.08,0);
 
-  let target;
+  let target, cyberGlow;
+  const emissionPass={value:false};
   const composite=new ShaderMaterial({
     uniforms:{
-      objects:{ value:null },distanceMap:{ value:null },depthOfField:{ value:false },
+      objects:{ value:null },distanceMap:{ value:null },glowMap:{ value:null },depthOfField:{ value:false },
       resolution:{ value:new Vector2(1,1) },
       focus:{ value:8.55 }, nearPlane:{ value:view.near }, farPlane:{ value:view.far }, dark:{ value:0 },
       base:{ value:new Color() }, glow:{ value:new Color() },
@@ -89,6 +94,7 @@ export function makeGallery(canvas, entries, onSelect) {
 
   let cursor=0, goal=0, velocity=0, drag, last=0, renderUntil=0, wheelAt=0, wheelSpeed=0;
   let theme, requestedTheme, group=[], entrance, opening=0, entranceIndex=0, ambient=0;
+  let selectedIndex, decoding;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const invalidate=()=>{ renderUntil=performance.now()+1050; };
   const loader=new TextureLoader();
@@ -105,7 +111,7 @@ export function makeGallery(canvas, entries, onSelect) {
       });
       texture.colorSpace=SRGBColorSpace;
       if(style==="cartoon") texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-      const object=vessel(index,style,texture);
+      const object=vessel(index,style,texture,emissionPass);
       return object;
     });
   }
@@ -127,6 +133,7 @@ export function makeGallery(canvas, entries, onSelect) {
     renderer.setSize(width,height,false);
     renderer.getDrawingBufferSize(uniforms.resolution.value);
     target?.setSize(uniforms.resolution.value.x,uniforms.resolution.value.y);
+    cyberGlow?.resize(uniforms.resolution.value.x,uniforms.resolution.value.y);
     invalidate();
   }
   new ResizeObserver(resize).observe(display);
@@ -136,6 +143,9 @@ export function makeGallery(canvas, entries, onSelect) {
     theme=style;
     const cartoon=style==="cartoon";
     target?.dispose();
+    cyberGlow?.dispose();
+    cyberGlow=cartoon?undefined:makeCyberGlow(renderer);
+    decoding=undefined;
     target=new WebGLRenderTarget(1,1,{
       minFilter:LinearFilter,magFilter:LinearFilter,
       samples:cartoon?4:0,
@@ -144,6 +154,7 @@ export function makeGallery(canvas, entries, onSelect) {
     });
     uniforms.objects.value=target.texture;
     uniforms.distanceMap.value=target.depthTexture;
+    uniforms.glowMap.value=cyberGlow?.light.texture??null;
     uniforms.depthOfField.value=!cartoon;
     resize();
     for(const object of group) scene.remove(object);
@@ -160,6 +171,10 @@ export function makeGallery(canvas, entries, onSelect) {
 
   function update(style,index){
     const first=!theme;
+    if(theme==="cyber" && style===theme && requestedTheme===theme && index!==selectedIndex && !reduce.matches){
+      decoding={index,elapsed:0};
+    }
+    selectedIndex=index;
     if(first || reduce.matches) cursor=index;
     goal=index;
     if(requestedTheme!==style){
@@ -173,10 +188,10 @@ export function makeGallery(canvas, entries, onSelect) {
         window.setTimeout(()=>{sets[other]??=createSet(other);},650);
       }else if(opening===0 && theme!==style){
         showStyle(style);
-        moveInDepth(1,225);
+        moveInDepth(1,styleEntranceTime(style));
       }else{
         if(theme!==style) sets[style]??=createSet(style);
-        moveInDepth(theme===style?1:0,theme===style?225:105);
+        moveInDepth(theme===style?1:0,theme===style?styleEntranceTime(style):105);
       }
     }
     invalidate();
@@ -189,6 +204,7 @@ export function makeGallery(canvas, entries, onSelect) {
       opening=1;
       ambient=destination;
       entrance=undefined;
+      decoding=undefined;
     }else{
       ambient+=(destination-ambient)*(1-Math.exp(-dt*16));
       if(Math.abs(destination-ambient)<.002) ambient=destination;
@@ -200,7 +216,7 @@ export function makeGallery(canvas, entries, onSelect) {
         if(progress===1){
           if(entrance.to===0){
             showStyle(requestedTheme);
-            moveInDepth(1,225);
+            moveInDepth(1,styleEntranceTime(theme));
           }else entrance=undefined;
         }
       }
@@ -223,7 +239,7 @@ export function makeGallery(canvas, entries, onSelect) {
     const dt=clamp((time-last)/1000,0,.033);
     last=time;
     const settling=!drag && (cursor!==goal || velocity!==0 || wheelAt!==0);
-    if(!theme || document.hidden || (time>renderUntil && !entrance && !settling)) return;
+    if(!theme || document.hidden || (time>renderUntil && !entrance && !settling && !decoding)) return;
     advanceEntrance(time,dt);
     if(wheelAt && time-wheelAt>100){
       wheelAt=0;
@@ -238,6 +254,15 @@ export function makeGallery(canvas, entries, onSelect) {
       }
     }
     const cyber=theme==="cyber";
+    let focusDevelopment=1;
+    if(decoding){
+      decoding.elapsed+=dt*1000;
+      // 选中的晶体在靠近时短暂收回旧信号，再拼回完整画面。
+      focusDevelopment=decoding.elapsed<100
+        ? 1-.89*smooth(decoding.elapsed/100)
+        : .11+.89*smooth((decoding.elapsed-100)/570);
+      if(decoding.elapsed>=670) decoding=undefined;
+    }
     for(const [i,object] of group.entries()){
       const d=i-cursor;
       const distance=Math.abs(d);
@@ -256,7 +281,8 @@ export function makeGallery(canvas, entries, onSelect) {
       material.haze.value=depth+(1-depth)*retreat*.52;
       material.clock.value=reduce.matches?0:time/1000;
       material.presence.value=smooth(reveal*(cyber ? 1.6 : 1.45));
-      material.development.value=smooth((reveal-.24)/.76);
+      const development=smooth((reveal-.24)/.76);
+      material.development.value=decoding?.index===i?Math.min(development,focusDevelopment):development;
       const loadedAt=object.userData.loadedAt;
       material.photoReady.value=loadedAt===undefined?0:reduce.matches?1:smooth((time-loadedAt)/135);
       const order=50-Math.round(distance*10);
@@ -269,6 +295,13 @@ export function makeGallery(canvas, entries, onSelect) {
     display.dataset.position=cursor.toFixed(3);
     renderer.setRenderTarget(target);
     renderer.render(scene,view);
+    if(cyberGlow){
+      emissionPass.value=true;
+      renderer.setRenderTarget(cyberGlow.light);
+      renderer.render(scene,view);
+      emissionPass.value=false;
+      cyberGlow.blur();
+    }
     renderer.setRenderTarget(null);
     renderer.render(screen,screenCam);
   }

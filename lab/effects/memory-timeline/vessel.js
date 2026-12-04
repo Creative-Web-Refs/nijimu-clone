@@ -34,12 +34,27 @@ const cyberFragment = `
   uniform float presence;
   uniform float development;
   uniform float photoReady;
+  uniform bool emissionPass;
   varying vec3 local;
   varying vec3 normalV;
   varying vec3 eye;
 
   float grain(vec2 p){
     return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
+  }
+
+  float boxDistance(vec2 p,vec2 bounds){
+    vec2 d=abs(p)-bounds;
+    return max(d.x,d.y);
+  }
+
+  float codeGlyph(vec2 p,float bit){
+    float zero=max(boxDistance(p,vec2(.22,.33)),-boxDistance(p,vec2(.105,.205)));
+    float stem=boxDistance(p-vec2(.047,0.),vec2(.052,.33));
+    float flag=boxDistance(p-vec2(-.044,.21),vec2(.112,.054));
+    float one=min(stem,flag);
+    float glyph=mix(zero,one,bit);
+    return 1.-smoothstep(-.045,.045+fwidth(glyph)*.25,glyph);
   }
 
   void main(){
@@ -52,9 +67,15 @@ const cyberFragment = `
     vec3 light=normalize(vec3(-.65,.85,.36));
     float gloss=pow(max(0.,dot(n,light)),9.);
     float glint=pow(max(0.,dot(n,normalize(vec3(.86,.26,.39)))),25.);
+    float edgeLight=pow(1.-facing,4.4);
+    vec3 filament=mix(tint,vec3(.76,.94,1.),.30);
     vec3 paper=vec3(.052,.089,.146);
     vec3 dye=mix(paper,tint,(.09+.43*foot+.17*rim));
     if(rear>.5){
+      if(emissionPass){
+        gl_FragColor=vec4(tint,(.30*rim+.14*foot+.14*lip)*presence);
+        return;
+      }
       gl_FragColor=vec4(dye+glint*.06, (.09+.28*rim+.25*foot+.28*lip)*(1.-haze*.52)*presence);
       return;
     }
@@ -66,8 +87,33 @@ const cyberFragment = `
     vec2 uv=p+.5;
     float trace=length(p*vec2(1.86,1.98))+.015*sin(local.y*23.+local.x*13.);
     float mask=(1.-smoothstep(.67,1.05,trace))*smoothstep(.12,.47,facing);
-    vec3 image=texture2D(photo,uv,-.25+haze*4.4).rgb;
-    vec3 soft=texture2D(photo,uv+n.xy*.017,.89+haze*4.).rgb;
+
+    // 像素包在不同位置同时解码。每列的光标纵向移动，照片的解码时钟与行高无关。
+    const vec2 grid=vec2(31.,39.);
+    vec2 cell=floor(uv*grid);
+    vec2 pixel=fract(uv*grid)-.5;
+    float seed=grain(cell+vec2(tint.r*13.,tint.b*23.));
+    float column=grain(vec2(cell.x,17.23));
+    float packet=grain(floor(cell/vec2(3.,4.))+4.71);
+    float arrival=.08+.79*(.48*seed+.30*column+.22*packet);
+    float decoded=smoothstep(arrival-.035,arrival+.09,development);
+    float precise=smoothstep(.38,.99,development);
+    float activity=1.-smoothstep(.73,.995,development);
+    float glyph=codeGlyph(pixel,step(.50,seed));
+    float flow=1.-fract(cell.y/grid.y*1.8+clock*(.79+.67*column)+column);
+    float cursor=smoothstep(.59,.99,flow);
+    float update=1.-smoothstep(.017,.135,abs(development-arrival));
+    float tile=1.-smoothstep(.33,.5,max(abs(pixel.x),abs(pixel.y)));
+    float dataLight=mask*activity*(glyph*(.24+.75*cursor)*(.35+.65*seed)+tile*update*.32);
+    float shellLight=(.16*rim+.74*edgeLight+.35*lip+.23*glint+.09*foot)*(1.-haze*.30);
+    if(emissionPass){
+      gl_FragColor=vec4(tint,clamp(shellLight+dataLight*.28,0.,.96)*presence);
+      return;
+    }
+
+    vec2 sampleUv=mix((cell+.5)/grid,uv,precise);
+    vec3 image=texture2D(photo,sampleUv,-.28+haze*3.1).rgb;
+    vec3 soft=texture2D(photo,sampleUv+n.xy*.013,.68+haze*3.1).rgb;
     image=pow(mix(image,soft,.10+.24*rim),vec3(.81));
     float luma=dot(image,vec3(.21,.72,.07));
     vec3 deep=vec3(.025,.066,.117);
@@ -76,19 +122,17 @@ const cyberFragment = `
     float exposure=pow(luma,.38);
     vec3 negative=mix(mix(deep,mid,smoothstep(.025,.53,exposure)),hot,smoothstep(.47,.96,exposure));
     negative=mix(negative,image,.14);
-    float scan=.94+.06*sin(local.y*320.+clock*3.);
-    float boundary=mix(-.24,1.24,development);
-    float scanEdge=uv.y+local.x*.09;
-    float sweep=1.-smoothstep(boundary-.035,boundary+.035,scanEdge);
-    float filled=mask*(.94-.42*haze)*sweep*photoReady;
+    float scan=.972+.028*sin(local.y*320.+clock*3.);
+    float filled=mask*(.94-.42*haze)*decoded*mix(.69+.31*tile,1.,precise)*photoReady;
     vec3 patina=dye+.012*(tooth-.5);
     vec3 color=mix(patina,negative*scan,filled);
     color+=tint*.52*(gloss*.28+glint*.33+rim*.17)*(1.-haze);
     float etched=pow(.5+.5*cos(local.y*34.+local.x*4.),17.)*rim*rim*(.2+.8*foot);
     color+=tint*(.23*rim+.14*etched);
-    color+=tint*.25*mask*photoReady*exp(-abs(scanEdge-boundary)*85.);
+    color+=filament*(.47*edgeLight+.16*lip+.16*glint);
+    color+=mix(tint,filament,.45)*dataLight*.98;
     color=mix(color,tint*.55,lip*.63);
-    float alpha=max(filled,.16+rim*.32+foot*.27+glint*.23+gloss*.13+lip*.36);
+    float alpha=max(filled,.16+rim*.32+foot*.27+glint*.23+gloss*.13+lip*.36+dataLight*.63);
     alpha*=1.-haze*.47;
     gl_FragColor=vec4(color,alpha*presence);
   }
@@ -129,11 +173,12 @@ function shape(index, profile) {
   return geometry;
 }
 
-export function vessel(index, theme, texture) {
+export function vessel(index, theme, texture, emissionPass) {
   if(theme==="cartoon") return cartoonShell(index,texture);
   const profile=cyberProfiles[index];
   const uniforms={
     photo:{ value:texture },
+    emissionPass,
     tint:{ value:new Vector3(...neon[index]) },
     haze:{ value:0 },
     clock:{ value:0 },
