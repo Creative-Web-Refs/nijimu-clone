@@ -168,5 +168,43 @@
       "/__lab/effects/memory-timeline/timeline.css": "3544ab86b6508426cf348d2a1afd8638ebdc7f1001280df4f1fd9a1c72e66046",
       "/__lab/effects/memory-timeline/timeline-generated.js": "64a1f62cdc899e939bb7bfbfdef9f15986165807ce45251dd8dd40bbb1be9767"
     }
+  },
+  "memoryTimelineRevision": {
+    "deployedCommit": "11d8cb8b4a21a3102e8389e4c9d8d7463e22e1a5",
+    "deploymentId": "fa0e6389-d54e-4c81-843d-03ffff4d3935",
+    "deploymentUrl": "https://fa0e6389.nijimu-clone.pages.dev",
+    "productionUrl": "https://nijimu-clone.pages.dev/__lab/effects/memory-timeline/",
+    "viewports": [
+      1440,
+      768,
+      390
+    ],
+    "browserChecks": [
+      "三档视口直连生产站，两个风格的五张影像均加载",
+      "鼠标拖动中的位移和反向、模拟触屏拖动和松手归位",
+      "时间点、键盘、分享链接和减少动态效果",
+      "本地验证触控板横滑与无 WebGL 的影像回退"
+    ],
+    "localToProductionAvgRgbDifference": {
+      "cartoon-1440": 0,
+      "cartoon-768": 0,
+      "cartoon-390": 0,
+      "cyber-1440": 0.092,
+      "cyber-768": 0.263,
+      "cyber-390": 0.181
+    },
+    "productionSha256": {
+      "/__lab/effects/memory-timeline/": "08207a3eb001574a351f82f3eb5f65596b8db5b8d03682da156437331cd0e764",
+      "/__lab/effects/memory-timeline/timeline.css": "79937a2d2170150a697cee17910d1788767a984fac7bd038f75274f71bbb8bce",
+      "/__lab/effects/memory-timeline/timeline-generated.js": "7c74c8ddf0cadd7f3db0a964ffb2b741de7dbc91f62b9c9c4f2e2c3e380577a1",
+      "/": "50c176eb8a96718988688843c25318176655eaaa5acbcce3458a640e7966d7c7",
+      "/memory": "01d7606b195fa400578ec959eb5e5f507322dc1f8aec9d4b0df96b6ae5c44641",
+      "/__lab/": "627503f1eea43ae7b432b7bf3ac1c410fda7cea899a0f8633e05aad723319925",
+      "/__lab/effects/memory-timeline/art/home.webp": "8987ef5684c772b920b5c5b5b8a9024b8e0182fbfb2a6317dec9e5044235cc4f",
+      "/__lab/effects/memory-timeline/art/friends.webp": "20a1aaacf0436cc0eb4be553b9a0b34e9087cb7ced1dab1e11923596b2d08614",
+      "/__lab/effects/memory-timeline/art/rain.webp": "8dee10684a48c0569c26df7867788b70598aeb38857d514a76b9676fd73eddc5",
+      "/__lab/effects/memory-timeline/art/snow.webp": "cca30a1fc88144d21ac7541436f15bd632f2c3b0680614cd058e7f6f16b5c199",
+      "/__lab/effects/memory-timeline/art/shore.webp": "ed58c643374d13c85f2b0308305ba156fd69d5104981c4b3645eb62709360b16"
+    }
   }
 }
